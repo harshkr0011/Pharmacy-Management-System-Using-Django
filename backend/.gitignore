@@ -1,0 +1,22 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Database files
+db.sqlite3-journal
+
+# Logs and debug
+*.log
+
+# OS Junk
+.DS_Store
+Thumbs.db

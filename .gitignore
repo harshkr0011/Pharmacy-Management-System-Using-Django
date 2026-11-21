@@ -1,0 +1,10 @@
+node_modules/
+*/node_modules/
+client/dist/
+.env
+*.local
+.DS_Store
+backend/.venv/
+backend/db.sqlite3
+__pycache__/
+*.pyc

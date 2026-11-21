@@ -1,0 +1,2914 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$VffCjcUOpctBSDZKJjckuM$yM1GRCKzGcwjc4OroRavz6o1rw1oQY7h0GfWk79CBWg=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:44.720Z",
+    "updated_at": "2026-11-21T12:11:44.720Z",
+    "name": "Dr. Rajesh Sharma",
+    "email": "admin@pharmacare.in",
+    "role": "admin",
+    "phone": "+91 98450 11001",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$5sVSyWA5DcZ2bomdI2LP0g$v4FmysgWM12FhWTw/P6riMjK9k6M432pw3eo3XXuljY=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:45.187Z",
+    "updated_at": "2026-11-21T12:11:45.187Z",
+    "name": "Dr. Rajesh Sharma",
+    "email": "admin@pharmacare.com",
+    "role": "admin",
+    "phone": "+91 98450 11001",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HL239mFxjRgK7jt5UqbjHb$ZC8uy+CSEQ3dmPbpcCqfayVSepvF2l+IA/5J2zcT5BI=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:45.652Z",
+    "updated_at": "2026-11-21T12:11:45.652Z",
+    "name": "Priya Patel (Pharmacist)",
+    "email": "staff@pharmacare.in",
+    "role": "staff",
+    "phone": "+91 98450 22002",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Uj2BxCXbJxd3KDRrKwo6S1$Fh/NXVIhAnUghbkAQ98xgGRhAsP//CFdb8md34X/WGQ=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:46.138Z",
+    "updated_at": "2026-11-21T12:11:46.138Z",
+    "name": "Priya Patel (Pharmacist)",
+    "email": "staff@pharmacare.com",
+    "role": "staff",
+    "phone": "+91 98450 22002",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$tTbva2E9hW3wq8o8aLmJFM$Ebfggm/TilKLvRXold9S2Qlm0mFqFAu6XwgL4hS3GYw=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:46.630Z",
+    "updated_at": "2026-11-21T12:11:46.630Z",
+    "name": "Amit Kumar",
+    "email": "customer@pharmacare.in",
+    "role": "customer",
+    "phone": "+91 98450 33003",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$BlBPsv2AaIODa2sOBoN1Cv$4U2yOgnz1bxr8cbJBC1tjTzjRtUQa4W22VmugcFyMgM=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:47.144Z",
+    "updated_at": "2026-11-21T12:11:47.144Z",
+    "name": "Amit Kumar",
+    "email": "customer@pharmacare.com",
+    "role": "customer",
+    "phone": "+91 98450 33003",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.157Z",
+    "updated_at": "2026-11-21T12:11:47.157Z",
+    "name": "Analgesics & Pain Relief",
+    "description": "Pain relief, fever reduction and antipyretics",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.170Z",
+    "updated_at": "2026-11-21T12:11:47.170Z",
+    "name": "Antibiotics & Antimicrobials",
+    "description": "Broad and narrow spectrum bacterial infection treatments",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.183Z",
+    "updated_at": "2026-11-21T12:11:47.183Z",
+    "name": "Antihistamines & Cold",
+    "description": "Allergy relief, sneezing and cold symptomatic care",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.207Z",
+    "updated_at": "2026-11-21T12:11:47.207Z",
+    "name": "Gastrointestinal & Antacids",
+    "description": "Acidity, PPIs, gas and digestive health",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.219Z",
+    "updated_at": "2026-11-21T12:11:47.219Z",
+    "name": "Cardiovascular & BP",
+    "description": "Hypertension, cholesterol and cardiac health",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.233Z",
+    "updated_at": "2026-11-21T12:11:47.233Z",
+    "name": "Antidiabetics",
+    "description": "Blood sugar control and type-2 diabetes care",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.246Z",
+    "updated_at": "2026-11-21T12:11:47.246Z",
+    "name": "Vitamins & Immunity Boosters",
+    "description": "Daily multivitamins, Vitamin C and zinc",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.353Z",
+    "updated_at": "2026-11-21T12:11:48.032Z",
+    "name": "Dolo 650mg Tablet",
+    "generic_name": "Paracetamol 650mg",
+    "manufacturer": "Micro Labs Ltd",
+    "category": 1,
+    "category_name": "Analgesics & Pain Relief",
+    "sku": "MED-DOLO-650",
+    "barcode": "8901234567890",
+    "description": "India's trusted fever and pain relief tablet with 650mg paracetamol formulation.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 32.0,
+    "active_ingredients": "Paracetamol 650mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 245,
+    "quantity_sold": 0,
+    "medical_use": "Fever reduction and headache relief",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.367Z",
+    "updated_at": "2026-11-21T12:11:48.140Z",
+    "name": "Paracetamol 500mg",
+    "generic_name": "Acetaminophen / Paracetamol",
+    "manufacturer": "Cipla Ltd",
+    "category": 1,
+    "category_name": "Analgesics & Pain Relief",
+    "sku": "MED-PARA-500",
+    "barcode": "8901234567891",
+    "description": "Standard antipyretic and mild pain reliever tablet.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 24.0,
+    "active_ingredients": "Acetaminophen / Paracetamol",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 170,
+    "quantity_sold": 0,
+    "medical_use": "Mild pain and fever relief",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.381Z",
+    "updated_at": "2026-11-21T12:11:48.224Z",
+    "name": "Augmentin 625 Duo Tablet",
+    "generic_name": "Amoxicillin 500mg + Potassium Clavulanate 125mg",
+    "manufacturer": "GlaxoSmithKline Pharmaceuticals India",
+    "category": 2,
+    "category_name": "Antibiotics & Antimicrobials",
+    "sku": "MED-AUG-625",
+    "barcode": "8901234567892",
+    "description": "Gold-standard broad spectrum antibiotic for respiratory and skin infections.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 195.0,
+    "active_ingredients": "Amoxicillin 500mg + Potassium Clavulanate 125mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 57,
+    "quantity_sold": 0,
+    "medical_use": "Bacterial ENT and chest infections",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.420Z",
+    "updated_at": "2026-11-21T12:11:48.308Z",
+    "name": "Amoxicillin 500mg",
+    "generic_name": "Amoxicillin Trihydrate",
+    "manufacturer": "Alkem Laboratories",
+    "category": 2,
+    "category_name": "Antibiotics & Antimicrobials",
+    "sku": "MED-AMOX-500",
+    "barcode": "8901234567893",
+    "description": "Broad-spectrum antibiotic capsules.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 85.0,
+    "active_ingredients": "Amoxicillin Trihydrate",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 55,
+    "quantity_sold": 0,
+    "medical_use": "Bacterial infections",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.444Z",
+    "updated_at": "2026-11-21T12:11:48.380Z",
+    "name": "Cetcip 10mg Tablet",
+    "generic_name": "Cetirizine Hydrochloride",
+    "manufacturer": "Cipla Ltd",
+    "category": 3,
+    "category_name": "Antihistamines & Cold",
+    "sku": "MED-CET-010",
+    "barcode": "8901234567894",
+    "description": "Fast non-drowsy relief from allergic rhinitis, runny nose, and hives.",
+    "reorder_level": 10,
+    "tax_rate": 5.0,
+    "price": 42.0,
+    "active_ingredients": "Cetirizine Hydrochloride",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 115,
+    "quantity_sold": 0,
+    "medical_use": "Allergies and sneezing",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.456Z",
+    "updated_at": "2026-11-21T12:11:48.414Z",
+    "name": "Cetirizine 10mg",
+    "generic_name": "Cetirizine Hydrochloride",
+    "manufacturer": "Dr. Reddy's Laboratories",
+    "category": 3,
+    "category_name": "Antihistamines & Cold",
+    "sku": "MED-CET-GEN",
+    "barcode": "8901234567895",
+    "description": "Anti-allergy medication.",
+    "reorder_level": 10,
+    "tax_rate": 5.0,
+    "price": 35.0,
+    "active_ingredients": "Cetirizine Hydrochloride",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 5,
+    "quantity_sold": 0,
+    "medical_use": "Allergy relief",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.497Z",
+    "updated_at": "2026-11-21T12:11:48.485Z",
+    "name": "Pan-D Capsule",
+    "generic_name": "Pantoprazole 40mg + Domperidone 30mg SR",
+    "manufacturer": "Alkem Laboratories Ltd",
+    "category": 4,
+    "category_name": "Gastrointestinal & Antacids",
+    "sku": "MED-PAND-040",
+    "barcode": "8901234567896",
+    "description": "Sustained-release capsule for severe acidity, GERD, nausea, and heartburn.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 168.0,
+    "active_ingredients": "Pantoprazole 40mg + Domperidone 30mg SR",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 118,
+    "quantity_sold": 0,
+    "medical_use": "Acidity and gastro-oesophageal reflux",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.508Z",
+    "updated_at": "2026-11-21T12:11:48.523Z",
+    "name": "Glycomet 500mg SR Tablet",
+    "generic_name": "Metformin Hydrochloride (Sustained Release)",
+    "manufacturer": "USV Pvt Ltd",
+    "category": 6,
+    "category_name": "Antidiabetics",
+    "sku": "MED-GLYC-500",
+    "barcode": "8901234567897",
+    "description": "First-line sustained release oral therapy for type 2 diabetes management.",
+    "reorder_level": 30,
+    "tax_rate": 5.0,
+    "price": 52.0,
+    "active_ingredients": "Metformin Hydrochloride (Sustained Release)",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 140,
+    "quantity_sold": 0,
+    "medical_use": "Type 2 Diabetes mellitus blood sugar regulation",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.553Z",
+    "updated_at": "2026-11-21T12:11:48.558Z",
+    "name": "Combiflam Tablet",
+    "generic_name": "Ibuprofen 400mg + Paracetamol 325mg",
+    "manufacturer": "Sanofi India Ltd",
+    "category": 1,
+    "category_name": "Analgesics & Pain Relief",
+    "sku": "MED-COMB-400",
+    "barcode": "8901234567898",
+    "description": "Combination therapy for severe body pain, dental aches, and inflammation.",
+    "reorder_level": 15,
+    "tax_rate": 5.0,
+    "price": 48.0,
+    "active_ingredients": "Ibuprofen 400mg + Paracetamol 325mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 85,
+    "quantity_sold": 0,
+    "medical_use": "Dental pain, joint aches, and fever",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.572Z",
+    "updated_at": "2026-11-21T12:11:48.593Z",
+    "name": "Limcee 500mg Chewable (Orange)",
+    "generic_name": "Vitamin C / Ascorbic Acid 500mg",
+    "manufacturer": "Abbott India Ltd",
+    "category": 7,
+    "category_name": "Vitamins & Immunity Boosters",
+    "sku": "MED-LIMC-500",
+    "barcode": "8901234567899",
+    "description": "Delicious orange chewable Vitamin C tablets for daily immunity boosting.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 26.5,
+    "active_ingredients": "Vitamin C / Ascorbic Acid 500mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 160,
+    "quantity_sold": 0,
+    "medical_use": "Immunity and antioxidant support",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.590Z",
+    "updated_at": "2026-11-21T12:11:48.634Z",
+    "name": "Crocin Advance 500mg Tablet",
+    "generic_name": "Paracetamol (Fast Release) 500mg",
+    "manufacturer": "GlaxoSmithKline Pharmaceuticals India",
+    "category": 1,
+    "category_name": "Analgesics & Pain Relief",
+    "sku": "MED-CROC-500",
+    "barcode": "8901234567900",
+    "description": "Fast-acting headache and fever relief tablet with Optizorb fast absorption technology.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 18.0,
+    "active_ingredients": "Paracetamol (Fast Release) 500mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 90,
+    "quantity_sold": 0,
+    "medical_use": "Headaches, muscular aches, and fever",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.604Z",
+    "updated_at": "2026-11-21T12:11:48.670Z",
+    "name": "Volini Pain Relief Gel 30g",
+    "generic_name": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate",
+    "manufacturer": "Sun Pharma Laboratories Ltd",
+    "category": 1,
+    "category_name": "Analgesics & Pain Relief",
+    "sku": "MED-VOLI-030",
+    "barcode": "8901234567901",
+    "description": "Quick-absorbing topical analgesic pain relief ointment for joint aches, sprains, and back pain.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 95.0,
+    "active_ingredients": "Diclofenac Diethylamine + Linseed Oil + Methyl Salicylate",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 40,
+    "quantity_sold": 0,
+    "medical_use": "Backache, neck pain, and joint stiffness",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.619Z",
+    "updated_at": "2026-11-21T12:11:48.702Z",
+    "name": "Meftal-Spas Tablet",
+    "generic_name": "Mefenamic Acid 250mg + Dicyclomine HCl 10mg",
+    "manufacturer": "Blue Cross Laboratories Ltd",
+    "category": 1,
+    "category_name": "Analgesics & Pain Relief",
+    "sku": "MED-MEFT-250",
+    "barcode": "8901234567902",
+    "description": "Antispasmodic and analgesic medication for stomach cramps, spasmodic colic, and abdominal discomfort.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 46.0,
+    "active_ingredients": "Mefenamic Acid 250mg + Dicyclomine HCl 10mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 75,
+    "quantity_sold": 0,
+    "medical_use": "Abdominal colic and smooth muscle spasm",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.632Z",
+    "updated_at": "2026-11-21T12:11:48.741Z",
+    "name": "Azithral 500mg Tablet",
+    "generic_name": "Azithromycin 500mg",
+    "manufacturer": "Alembic Pharmaceuticals Ltd",
+    "category": 2,
+    "category_name": "Antibiotics & Antimicrobials",
+    "sku": "MED-AZIT-500",
+    "barcode": "8901234567903",
+    "description": "Broad-spectrum macrolide antibiotic for respiratory tract infections, tonsillitis, and sinusitis.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 125.0,
+    "active_ingredients": "Azithromycin 500mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 45,
+    "quantity_sold": 0,
+    "medical_use": "Bacterial chest and throat infections",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.645Z",
+    "updated_at": "2026-11-21T12:11:48.776Z",
+    "name": "Taxim-O 200mg Tablet",
+    "generic_name": "Cefixime 200mg",
+    "manufacturer": "Alkem Laboratories Ltd",
+    "category": 2,
+    "category_name": "Antibiotics & Antimicrobials",
+    "sku": "MED-TAXI-200",
+    "barcode": "8901234567904",
+    "description": "Potent oral third-generation cephalosporin for uncomplicated urinary tract and typhoid infections.",
+    "reorder_level": 20,
+    "tax_rate": 12.0,
+    "price": 108.0,
+    "active_ingredients": "Cefixime 200mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 55,
+    "quantity_sold": 0,
+    "medical_use": "Typhoid fever and bacterial UTI",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 16,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.658Z",
+    "updated_at": "2026-11-21T12:11:48.809Z",
+    "name": "Ciplox 500mg Tablet",
+    "generic_name": "Ciprofloxacin Hydrochloride 500mg",
+    "manufacturer": "Cipla Ltd",
+    "category": 2,
+    "category_name": "Antibiotics & Antimicrobials",
+    "sku": "MED-CIPL-500",
+    "barcode": "8901234567905",
+    "description": "Fluoroquinolone antibiotic for intestinal, bone, joint, and soft tissue infections.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 42.0,
+    "active_ingredients": "Ciprofloxacin Hydrochloride 500mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 80,
+    "quantity_sold": 0,
+    "medical_use": "Bacterial enteritis and skin infections",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 17,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.671Z",
+    "updated_at": "2026-11-21T12:11:48.845Z",
+    "name": "Allegra 120mg Tablet",
+    "generic_name": "Fexofenadine Hydrochloride 120mg",
+    "manufacturer": "Sanofi India Ltd",
+    "category": 3,
+    "category_name": "Antihistamines & Cold",
+    "sku": "MED-ALLEG-120",
+    "barcode": "8901234567906",
+    "description": "24-hour non-sedating relief from chronic allergic rhinitis, watery eyes, and hives.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 198.0,
+    "active_ingredients": "Fexofenadine Hydrochloride 120mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 35,
+    "quantity_sold": 0,
+    "medical_use": "Non-drowsy allergy and pollen relief",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 18,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.684Z",
+    "updated_at": "2026-11-21T12:11:48.878Z",
+    "name": "Sinarest New Tablet",
+    "generic_name": "Paracetamol 500mg + Phenylephrine 10mg + Chlorpheniramine 2mg",
+    "manufacturer": "Centaur Pharmaceuticals Pvt Ltd",
+    "category": 3,
+    "category_name": "Antihistamines & Cold",
+    "sku": "MED-SINA-500",
+    "barcode": "8901234567907",
+    "description": "Comprehensive cold and flu formula clearing nasal congestion, headache, and runny nose.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 62.0,
+    "active_ingredients": "Paracetamol 500mg + Phenylephrine 10mg + Chlorpheniramine 2mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 110,
+    "quantity_sold": 0,
+    "medical_use": "Common cold, nasal congestion, and sinus pain",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 19,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.701Z",
+    "updated_at": "2026-11-21T12:11:48.918Z",
+    "name": "Benadryl Cough Syrup 100ml",
+    "generic_name": "Diphenhydramine HCl + Ammonium Chloride + Sodium Citrate",
+    "manufacturer": "Johnson & Johnson India",
+    "category": 3,
+    "category_name": "Antihistamines & Cold",
+    "sku": "MED-BENA-100",
+    "barcode": "8901234567908",
+    "description": "Doctor-trusted soothing cough syrup that relieves tickly dry cough and irritated throat.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 115.0,
+    "active_ingredients": "Diphenhydramine HCl + Ammonium Chloride + Sodium Citrate",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 50,
+    "quantity_sold": 0,
+    "medical_use": "Dry throat irritation and allergic cough",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 20,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.712Z",
+    "updated_at": "2026-11-21T12:11:48.952Z",
+    "name": "Pantocid 40mg Tablet",
+    "generic_name": "Pantoprazole Sodium 40mg",
+    "manufacturer": "Sun Pharma Laboratories Ltd",
+    "category": 4,
+    "category_name": "Gastrointestinal & Antacids",
+    "sku": "MED-PANT-040",
+    "barcode": "8901234567909",
+    "description": "Proton-pump inhibitor that inhibits stomach acid secretion to treat and heal gastric ulcers.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 92.0,
+    "active_ingredients": "Pantoprazole Sodium 40mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 65,
+    "quantity_sold": 0,
+    "medical_use": "Hyperacidity and peptic ulcer therapy",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 21,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.726Z",
+    "updated_at": "2026-11-21T12:11:48.989Z",
+    "name": "Gelusil MPS Liquid (Mint Flavor) 200ml",
+    "generic_name": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone",
+    "manufacturer": "Pfizer India Ltd",
+    "category": 4,
+    "category_name": "Gastrointestinal & Antacids",
+    "sku": "MED-GELU-200",
+    "barcode": "8901234567910",
+    "description": "Instant acid neutralization antacid liquid with antiflatulent action for heartburn and gas.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 128.0,
+    "active_ingredients": "Aluminium Hydroxide + Magnesium Hydroxide + Simethicone",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 40,
+    "quantity_sold": 0,
+    "medical_use": "Acid indigestion, heartburn, and bloating",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 22,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.737Z",
+    "updated_at": "2026-11-21T12:11:49.024Z",
+    "name": "Omez 20mg Capsule",
+    "generic_name": "Omeprazole 20mg",
+    "manufacturer": "Dr. Reddy's Laboratories",
+    "category": 4,
+    "category_name": "Gastrointestinal & Antacids",
+    "sku": "MED-OMEZ-020",
+    "barcode": "8901234567911",
+    "description": "Rapid control of gastroesophageal reflux disease (GERD) and active duodenal ulcers.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 58.0,
+    "active_ingredients": "Omeprazole 20mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 95,
+    "quantity_sold": 0,
+    "medical_use": "GERD and gastric mucosal acid protection",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 23,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.749Z",
+    "updated_at": "2026-11-21T12:11:49.058Z",
+    "name": "Eno Regular Fruit Salt Sachet (5g)",
+    "generic_name": "Sodium Bicarbonate + Citric Acid (Effervescent)",
+    "manufacturer": "GlaxoSmithKline Consumer Healthcare",
+    "category": 4,
+    "category_name": "Gastrointestinal & Antacids",
+    "sku": "MED-ENO-005",
+    "barcode": "8901234567912",
+    "description": "Effervescent fast antacid that starts working in 6 seconds against gastric discomfort.",
+    "reorder_level": 50,
+    "tax_rate": 5.0,
+    "price": 9.0,
+    "active_ingredients": "Sodium Bicarbonate + Citric Acid (Effervescent)",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 200,
+    "quantity_sold": 0,
+    "medical_use": "Fast relief from acidity and heavy stomach",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 24,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.763Z",
+    "updated_at": "2026-11-21T12:11:49.095Z",
+    "name": "Telma 40mg Tablet",
+    "generic_name": "Telmisartan 40mg",
+    "manufacturer": "Glenmark Pharmaceuticals Ltd",
+    "category": 5,
+    "category_name": "Cardiovascular & BP",
+    "sku": "MED-TELM-040",
+    "barcode": "8901234567913",
+    "description": "Angiotensin II receptor antagonist for effective 24-hour blood pressure management.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 112.0,
+    "active_ingredients": "Telmisartan 40mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 70,
+    "quantity_sold": 0,
+    "medical_use": "Hypertension and cardiac risk reduction",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 25,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.777Z",
+    "updated_at": "2026-11-21T12:11:49.134Z",
+    "name": "Amlong 5mg Tablet",
+    "generic_name": "Amlodipine Besylate 5mg",
+    "manufacturer": "Micro Labs Ltd",
+    "category": 5,
+    "category_name": "Cardiovascular & BP",
+    "sku": "MED-AMLO-005",
+    "barcode": "8901234567914",
+    "description": "Calcium channel blocker that improves arterial flow and controls elevated blood pressure.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 45.0,
+    "active_ingredients": "Amlodipine Besylate 5mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 85,
+    "quantity_sold": 0,
+    "medical_use": "Essential hypertension and chronic angina",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 26,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.789Z",
+    "updated_at": "2026-11-21T12:11:49.173Z",
+    "name": "Atorva 20mg Tablet",
+    "generic_name": "Atorvastatin Calcium 20mg",
+    "manufacturer": "Zydus Cadila Healthcare",
+    "category": 5,
+    "category_name": "Cardiovascular & BP",
+    "sku": "MED-ATOR-020",
+    "barcode": "8901234567915",
+    "description": "Potent statin that lowers harmful LDL cholesterol and triglycerides in cardiovascular care.",
+    "reorder_level": 20,
+    "tax_rate": 5.0,
+    "price": 135.0,
+    "active_ingredients": "Atorvastatin Calcium 20mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 60,
+    "quantity_sold": 0,
+    "medical_use": "Hypercholesterolemia and arterial health",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 27,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.805Z",
+    "updated_at": "2026-11-21T12:11:49.208Z",
+    "name": "Ecosprin 75mg Gastro-Resistant Tablet",
+    "generic_name": "Low-Dose Aspirin 75mg",
+    "manufacturer": "USV Pvt Ltd",
+    "category": 5,
+    "category_name": "Cardiovascular & BP",
+    "sku": "MED-ECOS-075",
+    "barcode": "8901234567916",
+    "description": "Enteric-coated antiplatelet medication preventing secondary cardiac events and stroke.",
+    "reorder_level": 30,
+    "tax_rate": 5.0,
+    "price": 9.5,
+    "active_ingredients": "Low-Dose Aspirin 75mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 180,
+    "quantity_sold": 0,
+    "medical_use": "Blood clot prevention in cardiac health",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 28,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.817Z",
+    "updated_at": "2026-11-21T12:11:49.254Z",
+    "name": "Januvia 100mg Tablet",
+    "generic_name": "Sitagliptin 100mg",
+    "manufacturer": "MSD Pharmaceuticals India",
+    "category": 6,
+    "category_name": "Antidiabetics",
+    "sku": "MED-JANU-100",
+    "barcode": "8901234567917",
+    "description": "DPP-4 inhibitor that stimulates physiological insulin release when blood glucose is elevated.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 385.0,
+    "active_ingredients": "Sitagliptin 100mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 30,
+    "quantity_sold": 0,
+    "medical_use": "Type 2 diabetes glycemic regulation",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 29,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.831Z",
+    "updated_at": "2026-11-21T12:11:49.291Z",
+    "name": "Amaryl 1mg Tablet",
+    "generic_name": "Glimepiride 1mg",
+    "manufacturer": "Sanofi India Ltd",
+    "category": 6,
+    "category_name": "Antidiabetics",
+    "sku": "MED-AMAR-001",
+    "barcode": "8901234567918",
+    "description": "Third-generation sulfonylurea for effective blood glucose reduction with lower insulin resistance.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 74.0,
+    "active_ingredients": "Glimepiride 1mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 90,
+    "quantity_sold": 0,
+    "medical_use": "Type 2 diabetes management",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 30,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.844Z",
+    "updated_at": "2026-11-21T12:11:49.329Z",
+    "name": "Galvus Met 50mg/500mg Tablet",
+    "generic_name": "Vildagliptin 50mg + Metformin HCl 500mg",
+    "manufacturer": "Novartis India Ltd",
+    "category": 6,
+    "category_name": "Antidiabetics",
+    "sku": "MED-GALV-500",
+    "barcode": "8901234567919",
+    "description": "Complementary dual antidiabetic agent combining incretin enhancer with hepatic glucose regulator.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 240.0,
+    "active_ingredients": "Vildagliptin 50mg + Metformin HCl 500mg",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 60,
+    "quantity_sold": 0,
+    "medical_use": "Dual-action type 2 diabetes management",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 31,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.857Z",
+    "updated_at": "2026-11-21T12:11:49.365Z",
+    "name": "Becosules Performance Capsules",
+    "generic_name": "B-Complex (B1, B2, B6, B12) + Vitamin C + Zinc",
+    "manufacturer": "Pfizer India Ltd",
+    "category": 7,
+    "category_name": "Vitamins & Immunity Boosters",
+    "sku": "MED-BECO-020",
+    "barcode": "8901234567920",
+    "description": "Restores essential water-soluble B vitamins, treats mouth ulcers, and revives energy stamina.",
+    "reorder_level": 30,
+    "tax_rate": 5.0,
+    "price": 48.0,
+    "active_ingredients": "B-Complex (B1, B2, B6, B12) + Vitamin C + Zinc",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 130,
+    "quantity_sold": 0,
+    "medical_use": "B-complex deficiency and mouth ulcer healing",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 32,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.869Z",
+    "updated_at": "2026-11-21T12:11:49.403Z",
+    "name": "Shelcal 500mg Tablet",
+    "generic_name": "Elemental Calcium 500mg + Vitamin D3 250 IU",
+    "manufacturer": "Torrent Pharmaceuticals Ltd",
+    "category": 7,
+    "category_name": "Vitamins & Immunity Boosters",
+    "sku": "MED-SHEL-500",
+    "barcode": "8901234567921",
+    "description": "Naturally derived oyster shell calcium and cholecalciferol for bone mineral density and joint strength.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 118.0,
+    "active_ingredients": "Elemental Calcium 500mg + Vitamin D3 250 IU",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 110,
+    "quantity_sold": 0,
+    "medical_use": "Osteoporosis, bone fractures, and calcium replenishment",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 33,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.882Z",
+    "updated_at": "2026-11-21T12:11:49.439Z",
+    "name": "Zincovit Tablet",
+    "generic_name": "Multivitamin + Multimineral + Grape Seed Extract",
+    "manufacturer": "Apex Laboratories Pvt Ltd",
+    "category": 7,
+    "category_name": "Vitamins & Immunity Boosters",
+    "sku": "MED-ZINC-015",
+    "barcode": "8901234567922",
+    "description": "Fortified nutritional supplement with zinc and powerful antioxidants protecting against cellular fatigue.",
+    "reorder_level": 30,
+    "tax_rate": 5.0,
+    "price": 105.0,
+    "active_ingredients": "Multivitamin + Multimineral + Grape Seed Extract",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 100,
+    "quantity_sold": 0,
+    "medical_use": "Immunity defense and post-infection recovery",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 34,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.896Z",
+    "updated_at": "2026-11-21T12:11:49.472Z",
+    "name": "Revital H Daily Health Supplement (30 Capsules)",
+    "generic_name": "Panax Ginseng + 10 Vitamins + 9 Minerals",
+    "manufacturer": "Sun Pharma Laboratories Ltd",
+    "category": 7,
+    "category_name": "Vitamins & Immunity Boosters",
+    "sku": "MED-REVI-030",
+    "barcode": "8901234567923",
+    "description": "Synergistic ginseng multivitamin formulation enhancing mental clarity, physical stamina, and vitality.",
+    "reorder_level": 15,
+    "tax_rate": 12.0,
+    "price": 295.0,
+    "active_ingredients": "Panax Ginseng + 10 Vitamins + 9 Minerals",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 55,
+    "quantity_sold": 0,
+    "medical_use": "Daily stamina, physical vigor, and stress recovery",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "catalog.medicine",
+  "pk": 35,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.909Z",
+    "updated_at": "2026-11-21T12:11:49.506Z",
+    "name": "Supradyn Daily Multivitamin Tablet",
+    "generic_name": "12 Essential Vitamins + 5 Minerals + Trace Elements",
+    "manufacturer": "Bayer Pharmaceuticals India",
+    "category": 7,
+    "category_name": "Vitamins & Immunity Boosters",
+    "sku": "MED-SUPR-015",
+    "barcode": "8901234567924",
+    "description": "Daily energy booster tablets replenishing vital micro-nutrients to combat physical fatigue and lethargy.",
+    "reorder_level": 25,
+    "tax_rate": 5.0,
+    "price": 55.0,
+    "active_ingredients": "12 Essential Vitamins + 5 Minerals + Trace Elements",
+    "picture": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80",
+    "quantity": 125,
+    "quantity_sold": 0,
+    "medical_use": "Daily energy, stamina, and immune support",
+    "status": "unarchived",
+    "is_active": true
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.271Z",
+    "updated_at": "2026-11-21T12:11:47.271Z",
+    "name": "Sun Pharma Distributors Pvt Ltd",
+    "contact_person": "Suresh Menon",
+    "email": "orders@sunpharma.in",
+    "phone": "+91 22 4324 0000",
+    "address": "Plot No. 201, Goregaon East Industrial Estate, Mumbai, Maharashtra - 400063",
+    "is_active": true
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.286Z",
+    "updated_at": "2026-11-21T12:11:47.286Z",
+    "name": "Cipla Medpro Logistics India",
+    "contact_person": "Ananya Deshmukh",
+    "email": "supply@ciplamedpro.in",
+    "phone": "+91 79 2656 1111",
+    "address": "Cipla House, Peninsula Business Park, Lower Parel, Mumbai, Maharashtra - 400013",
+    "is_active": true
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.326Z",
+    "updated_at": "2026-11-21T12:11:47.326Z",
+    "name": "Dr. Reddy's Healthcare Logistics",
+    "contact_person": "Venkatesh Rao",
+    "email": "logistics@drreddys.in",
+    "phone": "+91 40 4900 2222",
+    "address": "Road No. 3, Banjara Hills, Hyderabad, Telangana - 500034",
+    "is_active": true
+  }
+},
+{
+  "model": "suppliers.supplier",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.339Z",
+    "updated_at": "2026-11-21T12:11:47.339Z",
+    "name": "Mankind Lifesciences Wholesale",
+    "contact_person": "Vikram Singh",
+    "email": "contact@mankindpharma.in",
+    "phone": "+91 11 4654 3333",
+    "address": "208 Okhla Industrial Area, Phase III, New Delhi - 110020",
+    "is_active": true
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.921Z",
+    "updated_at": "2026-11-21T12:11:47.921Z",
+    "medicine": 1,
+    "supplier": 1,
+    "batch_number": "DOLO-B01-CRIT",
+    "quantity": 25,
+    "initial_quantity": 60,
+    "purchase_price": 18.0,
+    "selling_price": 32.0,
+    "expiry_date": "2026-12-09T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:47.921Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.961Z",
+    "updated_at": "2026-11-21T12:11:47.961Z",
+    "medicine": 1,
+    "supplier": 2,
+    "batch_number": "DOLO-B02-WARN",
+    "quantity": 70,
+    "initial_quantity": 100,
+    "purchase_price": 18.0,
+    "selling_price": 32.0,
+    "expiry_date": "2027-01-02T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:47.961Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.016Z",
+    "updated_at": "2026-11-21T12:11:48.016Z",
+    "medicine": 1,
+    "supplier": 1,
+    "batch_number": "DOLO-B03-FRESH",
+    "quantity": 150,
+    "initial_quantity": 150,
+    "purchase_price": 17.5,
+    "selling_price": 32.0,
+    "expiry_date": "2027-10-07T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.016Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.056Z",
+    "updated_at": "2026-11-21T12:11:48.056Z",
+    "medicine": 2,
+    "supplier": 1,
+    "batch_number": "PARA-B001-CRIT",
+    "quantity": 20,
+    "initial_quantity": 50,
+    "purchase_price": 12.0,
+    "selling_price": 24.0,
+    "expiry_date": "2026-12-06T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.056Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.092Z",
+    "updated_at": "2026-11-21T12:11:48.092Z",
+    "medicine": 2,
+    "supplier": 2,
+    "batch_number": "PARA-B002-WARN",
+    "quantity": 50,
+    "initial_quantity": 100,
+    "purchase_price": 12.0,
+    "selling_price": 24.0,
+    "expiry_date": "2027-01-05T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.092Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.128Z",
+    "updated_at": "2026-11-21T12:11:48.128Z",
+    "medicine": 2,
+    "supplier": 3,
+    "batch_number": "PARA-B003-FRESH",
+    "quantity": 100,
+    "initial_quantity": 100,
+    "purchase_price": 12.0,
+    "selling_price": 24.0,
+    "expiry_date": "2027-05-20T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.128Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.166Z",
+    "updated_at": "2026-11-21T12:11:48.166Z",
+    "medicine": 3,
+    "supplier": 2,
+    "batch_number": "AUG-B01-CRIT",
+    "quantity": 12,
+    "initial_quantity": 40,
+    "purchase_price": 120.0,
+    "selling_price": 195.0,
+    "expiry_date": "2026-12-13T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.166Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.210Z",
+    "updated_at": "2026-11-21T12:11:48.210Z",
+    "medicine": 3,
+    "supplier": 3,
+    "batch_number": "AUG-B02-FRESH",
+    "quantity": 45,
+    "initial_quantity": 50,
+    "purchase_price": 118.0,
+    "selling_price": 195.0,
+    "expiry_date": "2027-07-19T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.210Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.256Z",
+    "updated_at": "2026-11-21T12:11:48.256Z",
+    "medicine": 4,
+    "supplier": 2,
+    "batch_number": "AMOX-B999-EXPIRED",
+    "quantity": 15,
+    "initial_quantity": 15,
+    "purchase_price": 45.0,
+    "selling_price": 85.0,
+    "expiry_date": "2026-11-11T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.256Z",
+    "status": "expired"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.296Z",
+    "updated_at": "2026-11-21T12:11:48.296Z",
+    "medicine": 4,
+    "supplier": 3,
+    "batch_number": "AMOX-B001-FRESH",
+    "quantity": 40,
+    "initial_quantity": 40,
+    "purchase_price": 45.0,
+    "selling_price": 85.0,
+    "expiry_date": "2027-06-09T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.296Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.330Z",
+    "updated_at": "2026-11-21T12:11:48.330Z",
+    "medicine": 5,
+    "supplier": 2,
+    "batch_number": "CETC-B01-WARN",
+    "quantity": 35,
+    "initial_quantity": 60,
+    "purchase_price": 22.0,
+    "selling_price": 42.0,
+    "expiry_date": "2027-01-12T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.330Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.368Z",
+    "updated_at": "2026-11-21T12:11:48.368Z",
+    "medicine": 5,
+    "supplier": 1,
+    "batch_number": "CETC-B02-FRESH",
+    "quantity": 80,
+    "initial_quantity": 80,
+    "purchase_price": 21.0,
+    "selling_price": 42.0,
+    "expiry_date": "2027-09-17T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.368Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.402Z",
+    "updated_at": "2026-11-21T12:11:48.402Z",
+    "medicine": 6,
+    "supplier": 3,
+    "batch_number": "CET-B001-LOW",
+    "quantity": 5,
+    "initial_quantity": 40,
+    "purchase_price": 18.0,
+    "selling_price": 35.0,
+    "expiry_date": "2027-07-29T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.402Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.435Z",
+    "updated_at": "2026-11-21T12:11:48.435Z",
+    "medicine": 7,
+    "supplier": 4,
+    "batch_number": "PAND-B01-WARN",
+    "quantity": 28,
+    "initial_quantity": 50,
+    "purchase_price": 95.0,
+    "selling_price": 168.0,
+    "expiry_date": "2026-12-29T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.435Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.471Z",
+    "updated_at": "2026-11-21T12:11:48.471Z",
+    "medicine": 7,
+    "supplier": 1,
+    "batch_number": "PAND-B02-FRESH",
+    "quantity": 90,
+    "initial_quantity": 90,
+    "purchase_price": 92.0,
+    "selling_price": 168.0,
+    "expiry_date": "2027-08-28T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.471Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 16,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.509Z",
+    "updated_at": "2026-11-21T12:11:48.510Z",
+    "medicine": 8,
+    "supplier": 1,
+    "batch_number": "GLYC-B01-FRESH",
+    "quantity": 140,
+    "initial_quantity": 150,
+    "purchase_price": 28.0,
+    "selling_price": 52.0,
+    "expiry_date": "2027-11-16T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.509Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 17,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.546Z",
+    "updated_at": "2026-11-21T12:11:48.546Z",
+    "medicine": 9,
+    "supplier": 2,
+    "batch_number": "COMB-B01-FRESH",
+    "quantity": 85,
+    "initial_quantity": 100,
+    "purchase_price": 25.0,
+    "selling_price": 48.0,
+    "expiry_date": "2027-08-08T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.546Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 18,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.582Z",
+    "updated_at": "2026-11-21T12:11:48.582Z",
+    "medicine": 10,
+    "supplier": 4,
+    "batch_number": "LIMC-B01-FRESH",
+    "quantity": 160,
+    "initial_quantity": 200,
+    "purchase_price": 14.0,
+    "selling_price": 26.5,
+    "expiry_date": "2027-10-27T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.582Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 19,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.617Z",
+    "updated_at": "2026-11-21T12:11:48.617Z",
+    "medicine": 11,
+    "supplier": 1,
+    "batch_number": "CROC-B001",
+    "quantity": 90,
+    "initial_quantity": 100,
+    "purchase_price": 9.5,
+    "selling_price": 18.0,
+    "expiry_date": "2027-09-07T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.617Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 20,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.658Z",
+    "updated_at": "2026-11-21T12:11:48.658Z",
+    "medicine": 12,
+    "supplier": 1,
+    "batch_number": "VOLI-B001",
+    "quantity": 40,
+    "initial_quantity": 40,
+    "purchase_price": 52.0,
+    "selling_price": 95.0,
+    "expiry_date": "2027-09-27T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.658Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 21,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.691Z",
+    "updated_at": "2026-11-21T12:11:48.691Z",
+    "medicine": 13,
+    "supplier": 3,
+    "batch_number": "MEFT-B001",
+    "quantity": 75,
+    "initial_quantity": 80,
+    "purchase_price": 24.0,
+    "selling_price": 46.0,
+    "expiry_date": "2027-08-18T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.691Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 22,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.729Z",
+    "updated_at": "2026-11-21T12:11:48.729Z",
+    "medicine": 14,
+    "supplier": 2,
+    "batch_number": "AZIT-B001",
+    "quantity": 45,
+    "initial_quantity": 50,
+    "purchase_price": 72.0,
+    "selling_price": 125.0,
+    "expiry_date": "2027-06-29T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.729Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 23,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.765Z",
+    "updated_at": "2026-11-21T12:11:48.765Z",
+    "medicine": 15,
+    "supplier": 4,
+    "batch_number": "TAXI-B001",
+    "quantity": 55,
+    "initial_quantity": 60,
+    "purchase_price": 62.0,
+    "selling_price": 108.0,
+    "expiry_date": "2027-07-09T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.765Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 24,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.797Z",
+    "updated_at": "2026-11-21T12:11:48.797Z",
+    "medicine": 16,
+    "supplier": 2,
+    "batch_number": "CIPL-B001",
+    "quantity": 80,
+    "initial_quantity": 80,
+    "purchase_price": 22.0,
+    "selling_price": 42.0,
+    "expiry_date": "2027-08-28T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.797Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 25,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.834Z",
+    "updated_at": "2026-11-21T12:11:48.834Z",
+    "medicine": 17,
+    "supplier": 3,
+    "batch_number": "ALLEG-B001",
+    "quantity": 35,
+    "initial_quantity": 40,
+    "purchase_price": 115.0,
+    "selling_price": 198.0,
+    "expiry_date": "2027-08-08T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.833Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 26,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.866Z",
+    "updated_at": "2026-11-21T12:11:48.866Z",
+    "medicine": 18,
+    "supplier": 1,
+    "batch_number": "SINA-B001",
+    "quantity": 110,
+    "initial_quantity": 120,
+    "purchase_price": 32.0,
+    "selling_price": 62.0,
+    "expiry_date": "2027-09-17T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.866Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 27,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.905Z",
+    "updated_at": "2026-11-21T12:11:48.905Z",
+    "medicine": 19,
+    "supplier": 4,
+    "batch_number": "BENA-B001",
+    "quantity": 50,
+    "initial_quantity": 50,
+    "purchase_price": 68.0,
+    "selling_price": 115.0,
+    "expiry_date": "2027-07-19T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.905Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 28,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.941Z",
+    "updated_at": "2026-11-21T12:11:48.941Z",
+    "medicine": 20,
+    "supplier": 1,
+    "batch_number": "PANT-B001",
+    "quantity": 65,
+    "initial_quantity": 70,
+    "purchase_price": 50.0,
+    "selling_price": 92.0,
+    "expiry_date": "2027-09-07T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.941Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 29,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.977Z",
+    "updated_at": "2026-11-21T12:11:48.977Z",
+    "medicine": 21,
+    "supplier": 2,
+    "batch_number": "GELU-B001",
+    "quantity": 40,
+    "initial_quantity": 40,
+    "purchase_price": 72.0,
+    "selling_price": 128.0,
+    "expiry_date": "2027-10-07T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:48.977Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 30,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.013Z",
+    "updated_at": "2026-11-21T12:11:49.013Z",
+    "medicine": 22,
+    "supplier": 3,
+    "batch_number": "OMEZ-B001",
+    "quantity": 95,
+    "initial_quantity": 100,
+    "purchase_price": 30.0,
+    "selling_price": 58.0,
+    "expiry_date": "2027-10-17T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.013Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 31,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.046Z",
+    "updated_at": "2026-11-21T12:11:49.046Z",
+    "medicine": 23,
+    "supplier": 2,
+    "batch_number": "ENO-B001",
+    "quantity": 200,
+    "initial_quantity": 200,
+    "purchase_price": 4.8,
+    "selling_price": 9.0,
+    "expiry_date": "2027-11-06T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.046Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 32,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.082Z",
+    "updated_at": "2026-11-21T12:11:49.082Z",
+    "medicine": 24,
+    "supplier": 1,
+    "batch_number": "TELM-B001",
+    "quantity": 70,
+    "initial_quantity": 80,
+    "purchase_price": 60.0,
+    "selling_price": 112.0,
+    "expiry_date": "2027-08-18T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.082Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 33,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.121Z",
+    "updated_at": "2026-11-21T12:11:49.121Z",
+    "medicine": 25,
+    "supplier": 3,
+    "batch_number": "AMLO-B001",
+    "quantity": 85,
+    "initial_quantity": 90,
+    "purchase_price": 24.0,
+    "selling_price": 45.0,
+    "expiry_date": "2027-08-28T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.121Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 34,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.158Z",
+    "updated_at": "2026-11-21T12:11:49.158Z",
+    "medicine": 26,
+    "supplier": 2,
+    "batch_number": "ATOR-B001",
+    "quantity": 60,
+    "initial_quantity": 60,
+    "purchase_price": 75.0,
+    "selling_price": 135.0,
+    "expiry_date": "2027-09-07T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.157Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 35,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.196Z",
+    "updated_at": "2026-11-21T12:11:49.196Z",
+    "medicine": 27,
+    "supplier": 1,
+    "batch_number": "ECOS-B001",
+    "quantity": 180,
+    "initial_quantity": 200,
+    "purchase_price": 5.0,
+    "selling_price": 9.5,
+    "expiry_date": "2027-10-27T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.195Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 36,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.241Z",
+    "updated_at": "2026-11-21T12:11:49.241Z",
+    "medicine": 28,
+    "supplier": 3,
+    "batch_number": "JANU-B001",
+    "quantity": 30,
+    "initial_quantity": 30,
+    "purchase_price": 220.0,
+    "selling_price": 385.0,
+    "expiry_date": "2027-07-29T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.241Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 37,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.279Z",
+    "updated_at": "2026-11-21T12:11:49.279Z",
+    "medicine": 29,
+    "supplier": 2,
+    "batch_number": "AMAR-B001",
+    "quantity": 90,
+    "initial_quantity": 90,
+    "purchase_price": 40.0,
+    "selling_price": 74.0,
+    "expiry_date": "2027-09-17T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.279Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 38,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.317Z",
+    "updated_at": "2026-11-21T12:11:49.317Z",
+    "medicine": 30,
+    "supplier": 3,
+    "batch_number": "GALV-B001",
+    "quantity": 60,
+    "initial_quantity": 60,
+    "purchase_price": 145.0,
+    "selling_price": 240.0,
+    "expiry_date": "2027-09-27T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.316Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 39,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.353Z",
+    "updated_at": "2026-11-21T12:11:49.353Z",
+    "medicine": 31,
+    "supplier": 4,
+    "batch_number": "BECO-B001",
+    "quantity": 130,
+    "initial_quantity": 130,
+    "purchase_price": 28.0,
+    "selling_price": 48.0,
+    "expiry_date": "2027-11-16T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.353Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 40,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.389Z",
+    "updated_at": "2026-11-21T12:11:49.389Z",
+    "medicine": 32,
+    "supplier": 1,
+    "batch_number": "SHEL-B001",
+    "quantity": 110,
+    "initial_quantity": 110,
+    "purchase_price": 65.0,
+    "selling_price": 118.0,
+    "expiry_date": "2027-11-06T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.389Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 41,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.427Z",
+    "updated_at": "2026-11-21T12:11:49.427Z",
+    "medicine": 33,
+    "supplier": 2,
+    "batch_number": "ZINC-B001",
+    "quantity": 100,
+    "initial_quantity": 100,
+    "purchase_price": 58.0,
+    "selling_price": 105.0,
+    "expiry_date": "2027-10-27T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.426Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 42,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.461Z",
+    "updated_at": "2026-11-21T12:11:49.461Z",
+    "medicine": 34,
+    "supplier": 1,
+    "batch_number": "REVI-B001",
+    "quantity": 55,
+    "initial_quantity": 55,
+    "purchase_price": 170.0,
+    "selling_price": 295.0,
+    "expiry_date": "2027-10-07T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.461Z",
+    "status": "active"
+  }
+},
+{
+  "model": "inventory.batch",
+  "pk": 43,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.495Z",
+    "updated_at": "2026-11-21T12:11:49.495Z",
+    "medicine": 35,
+    "supplier": 3,
+    "batch_number": "SUPR-B001",
+    "quantity": 125,
+    "initial_quantity": 125,
+    "purchase_price": 30.0,
+    "selling_price": 55.0,
+    "expiry_date": "2027-11-16T12:11:47.920Z",
+    "received_at": "2026-11-21T12:11:49.494Z",
+    "status": "active"
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.948Z",
+    "updated_at": "2026-11-21T12:11:47.948Z",
+    "medicine": 1,
+    "batch": 1,
+    "movement_type": "PURCHASE",
+    "quantity": 25,
+    "balance_after": 25,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch DOLO-B01-CRIT)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-21T12:11:47.986Z",
+    "updated_at": "2026-11-21T12:11:47.986Z",
+    "medicine": 1,
+    "batch": 2,
+    "movement_type": "PURCHASE",
+    "quantity": 70,
+    "balance_after": 70,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch DOLO-B02-WARN)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.044Z",
+    "updated_at": "2026-11-21T12:11:48.044Z",
+    "medicine": 1,
+    "batch": 3,
+    "movement_type": "PURCHASE",
+    "quantity": 150,
+    "balance_after": 150,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch DOLO-B03-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.081Z",
+    "updated_at": "2026-11-21T12:11:48.081Z",
+    "medicine": 2,
+    "batch": 4,
+    "movement_type": "PURCHASE",
+    "quantity": 20,
+    "balance_after": 20,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch PARA-B001-CRIT)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.115Z",
+    "updated_at": "2026-11-21T12:11:48.115Z",
+    "medicine": 2,
+    "batch": 5,
+    "movement_type": "PURCHASE",
+    "quantity": 50,
+    "balance_after": 50,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch PARA-B002-WARN)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.152Z",
+    "updated_at": "2026-11-21T12:11:48.152Z",
+    "medicine": 2,
+    "batch": 6,
+    "movement_type": "PURCHASE",
+    "quantity": 100,
+    "balance_after": 100,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch PARA-B003-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.195Z",
+    "updated_at": "2026-11-21T12:11:48.195Z",
+    "medicine": 3,
+    "batch": 7,
+    "movement_type": "PURCHASE",
+    "quantity": 12,
+    "balance_after": 12,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch AUG-B01-CRIT)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.236Z",
+    "updated_at": "2026-11-21T12:11:48.236Z",
+    "medicine": 3,
+    "batch": 8,
+    "movement_type": "PURCHASE",
+    "quantity": 45,
+    "balance_after": 45,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch AUG-B02-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.286Z",
+    "updated_at": "2026-11-21T12:11:48.286Z",
+    "medicine": 4,
+    "batch": 9,
+    "movement_type": "PURCHASE",
+    "quantity": 15,
+    "balance_after": 15,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch AMOX-B999-EXPIRED)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.319Z",
+    "updated_at": "2026-11-21T12:11:48.319Z",
+    "medicine": 4,
+    "batch": 10,
+    "movement_type": "PURCHASE",
+    "quantity": 40,
+    "balance_after": 40,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch AMOX-B001-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.357Z",
+    "updated_at": "2026-11-21T12:11:48.357Z",
+    "medicine": 5,
+    "batch": 11,
+    "movement_type": "PURCHASE",
+    "quantity": 35,
+    "balance_after": 35,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch CETC-B01-WARN)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 12,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.391Z",
+    "updated_at": "2026-11-21T12:11:48.391Z",
+    "medicine": 5,
+    "batch": 12,
+    "movement_type": "PURCHASE",
+    "quantity": 80,
+    "balance_after": 80,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch CETC-B02-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 13,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.424Z",
+    "updated_at": "2026-11-21T12:11:48.424Z",
+    "medicine": 6,
+    "batch": 13,
+    "movement_type": "PURCHASE",
+    "quantity": 5,
+    "balance_after": 5,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch CET-B001-LOW)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 14,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.456Z",
+    "updated_at": "2026-11-21T12:11:48.456Z",
+    "medicine": 7,
+    "batch": 14,
+    "movement_type": "PURCHASE",
+    "quantity": 28,
+    "balance_after": 28,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch PAND-B01-WARN)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 15,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.497Z",
+    "updated_at": "2026-11-21T12:11:48.497Z",
+    "medicine": 7,
+    "batch": 15,
+    "movement_type": "PURCHASE",
+    "quantity": 90,
+    "balance_after": 90,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch PAND-B02-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 16,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.535Z",
+    "updated_at": "2026-11-21T12:11:48.535Z",
+    "medicine": 8,
+    "batch": 16,
+    "movement_type": "PURCHASE",
+    "quantity": 140,
+    "balance_after": 140,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch GLYC-B01-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 17,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.570Z",
+    "updated_at": "2026-11-21T12:11:48.570Z",
+    "medicine": 9,
+    "batch": 17,
+    "movement_type": "PURCHASE",
+    "quantity": 85,
+    "balance_after": 85,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch COMB-B01-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 18,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.605Z",
+    "updated_at": "2026-11-21T12:11:48.605Z",
+    "medicine": 10,
+    "batch": 18,
+    "movement_type": "PURCHASE",
+    "quantity": 160,
+    "balance_after": 160,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch LIMC-B01-FRESH)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 19,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.646Z",
+    "updated_at": "2026-11-21T12:11:48.646Z",
+    "medicine": 11,
+    "batch": 19,
+    "movement_type": "PURCHASE",
+    "quantity": 90,
+    "balance_after": 90,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch CROC-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 20,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.681Z",
+    "updated_at": "2026-11-21T12:11:48.681Z",
+    "medicine": 12,
+    "batch": 20,
+    "movement_type": "PURCHASE",
+    "quantity": 40,
+    "balance_after": 40,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch VOLI-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 21,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.717Z",
+    "updated_at": "2026-11-21T12:11:48.717Z",
+    "medicine": 13,
+    "batch": 21,
+    "movement_type": "PURCHASE",
+    "quantity": 75,
+    "balance_after": 75,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch MEFT-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 22,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.752Z",
+    "updated_at": "2026-11-21T12:11:48.752Z",
+    "medicine": 14,
+    "batch": 22,
+    "movement_type": "PURCHASE",
+    "quantity": 45,
+    "balance_after": 45,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch AZIT-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 23,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.787Z",
+    "updated_at": "2026-11-21T12:11:48.787Z",
+    "medicine": 15,
+    "batch": 23,
+    "movement_type": "PURCHASE",
+    "quantity": 55,
+    "balance_after": 55,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch TAXI-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 24,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.821Z",
+    "updated_at": "2026-11-21T12:11:48.821Z",
+    "medicine": 16,
+    "batch": 24,
+    "movement_type": "PURCHASE",
+    "quantity": 80,
+    "balance_after": 80,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch CIPL-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 25,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.855Z",
+    "updated_at": "2026-11-21T12:11:48.855Z",
+    "medicine": 17,
+    "batch": 25,
+    "movement_type": "PURCHASE",
+    "quantity": 35,
+    "balance_after": 35,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch ALLEG-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 26,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.891Z",
+    "updated_at": "2026-11-21T12:11:48.891Z",
+    "medicine": 18,
+    "batch": 26,
+    "movement_type": "PURCHASE",
+    "quantity": 110,
+    "balance_after": 110,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch SINA-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 27,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.929Z",
+    "updated_at": "2026-11-21T12:11:48.929Z",
+    "medicine": 19,
+    "batch": 27,
+    "movement_type": "PURCHASE",
+    "quantity": 50,
+    "balance_after": 50,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch BENA-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 28,
+  "fields": {
+    "created_at": "2026-11-21T12:11:48.965Z",
+    "updated_at": "2026-11-21T12:11:48.965Z",
+    "medicine": 20,
+    "batch": 28,
+    "movement_type": "PURCHASE",
+    "quantity": 65,
+    "balance_after": 65,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch PANT-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 29,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.001Z",
+    "updated_at": "2026-11-21T12:11:49.001Z",
+    "medicine": 21,
+    "batch": 29,
+    "movement_type": "PURCHASE",
+    "quantity": 40,
+    "balance_after": 40,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch GELU-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 30,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.035Z",
+    "updated_at": "2026-11-21T12:11:49.035Z",
+    "medicine": 22,
+    "batch": 30,
+    "movement_type": "PURCHASE",
+    "quantity": 95,
+    "balance_after": 95,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch OMEZ-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 31,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.070Z",
+    "updated_at": "2026-11-21T12:11:49.070Z",
+    "medicine": 23,
+    "batch": 31,
+    "movement_type": "PURCHASE",
+    "quantity": 200,
+    "balance_after": 200,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch ENO-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 32,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.108Z",
+    "updated_at": "2026-11-21T12:11:49.108Z",
+    "medicine": 24,
+    "batch": 32,
+    "movement_type": "PURCHASE",
+    "quantity": 70,
+    "balance_after": 70,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch TELM-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 33,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.146Z",
+    "updated_at": "2026-11-21T12:11:49.146Z",
+    "medicine": 25,
+    "batch": 33,
+    "movement_type": "PURCHASE",
+    "quantity": 85,
+    "balance_after": 85,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch AMLO-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 34,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.184Z",
+    "updated_at": "2026-11-21T12:11:49.184Z",
+    "medicine": 26,
+    "batch": 34,
+    "movement_type": "PURCHASE",
+    "quantity": 60,
+    "balance_after": 60,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch ATOR-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 35,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.222Z",
+    "updated_at": "2026-11-21T12:11:49.222Z",
+    "medicine": 27,
+    "batch": 35,
+    "movement_type": "PURCHASE",
+    "quantity": 180,
+    "balance_after": 180,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch ECOS-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 36,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.266Z",
+    "updated_at": "2026-11-21T12:11:49.266Z",
+    "medicine": 28,
+    "batch": 36,
+    "movement_type": "PURCHASE",
+    "quantity": 30,
+    "balance_after": 30,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch JANU-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 37,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.304Z",
+    "updated_at": "2026-11-21T12:11:49.304Z",
+    "medicine": 29,
+    "batch": 37,
+    "movement_type": "PURCHASE",
+    "quantity": 90,
+    "balance_after": 90,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch AMAR-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 38,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.340Z",
+    "updated_at": "2026-11-21T12:11:49.340Z",
+    "medicine": 30,
+    "batch": 38,
+    "movement_type": "PURCHASE",
+    "quantity": 60,
+    "balance_after": 60,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch GALV-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 39,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.377Z",
+    "updated_at": "2026-11-21T12:11:49.377Z",
+    "medicine": 31,
+    "batch": 39,
+    "movement_type": "PURCHASE",
+    "quantity": 130,
+    "balance_after": 130,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch BECO-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 40,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.415Z",
+    "updated_at": "2026-11-21T12:11:49.415Z",
+    "medicine": 32,
+    "batch": 40,
+    "movement_type": "PURCHASE",
+    "quantity": 110,
+    "balance_after": 110,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch SHEL-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 41,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.450Z",
+    "updated_at": "2026-11-21T12:11:49.450Z",
+    "medicine": 33,
+    "batch": 41,
+    "movement_type": "PURCHASE",
+    "quantity": 100,
+    "balance_after": 100,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch ZINC-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 42,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.483Z",
+    "updated_at": "2026-11-21T12:11:49.483Z",
+    "medicine": 34,
+    "batch": 42,
+    "movement_type": "PURCHASE",
+    "quantity": 55,
+    "balance_after": 55,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch REVI-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.stockmovement",
+  "pk": 43,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.518Z",
+    "updated_at": "2026-11-21T12:11:49.518Z",
+    "medicine": 35,
+    "batch": 43,
+    "movement_type": "PURCHASE",
+    "quantity": 125,
+    "balance_after": 125,
+    "reference_type": "Purchase",
+    "reference_id": "",
+    "reason": "Initial Pharma Stock Receipt (Batch SUPR-B001)",
+    "performed_by": [
+      "admin@pharmacare.in"
+    ]
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-11-21T12:11:49.529Z",
+    "updated_at": "2026-11-21T12:11:49.529Z",
+    "user": [
+      "admin@pharmacare.in"
+    ],
+    "user_name": "Dr. Rajesh Sharma",
+    "user_role": "admin",
+    "action": "SYSTEM_SEED",
+    "resource_type": "System",
+    "resource_id": "",
+    "details": {
+      "pharmacyName": "PharmaCare Chemist & Druggists (India)",
+      "currency": "INR (₹)",
+      "medicinesCount": 35,
+      "batchesCount": 43
+    },
+    "ip_address": ""
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-11-21T12:16:04.700Z",
+    "updated_at": "2026-11-21T12:16:04.700Z",
+    "user": [
+      "admin@pharmacare.com"
+    ],
+    "user_name": "Dr. Rajesh Sharma",
+    "user_role": "admin",
+    "action": "USER_LOGIN",
+    "resource_type": "User",
+    "resource_id": "2",
+    "details": {
+      "email": "admin@pharmacare.com",
+      "role": "admin"
+    },
+    "ip_address": "127.0.0.1"
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-11-21T13:33:23.880Z",
+    "updated_at": "2026-11-21T13:33:23.880Z",
+    "user": [
+      "admin@pharmacare.in"
+    ],
+    "user_name": "Dr. Rajesh Sharma",
+    "user_role": "admin",
+    "action": "USER_LOGIN",
+    "resource_type": "User",
+    "resource_id": "1",
+    "details": {
+      "email": "admin@pharmacare.in",
+      "role": "admin"
+    },
+    "ip_address": "127.0.0.1"
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-11-21T13:33:55.044Z",
+    "updated_at": "2026-11-21T13:33:55.044Z",
+    "user": [
+      "staff@pharmacare.in"
+    ],
+    "user_name": "Priya Patel (Pharmacist)",
+    "user_role": "staff",
+    "action": "USER_LOGIN",
+    "resource_type": "User",
+    "resource_id": "3",
+    "details": {
+      "email": "staff@pharmacare.in",
+      "role": "staff"
+    },
+    "ip_address": "127.0.0.1"
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-21T13:33:58.801Z",
+    "updated_at": "2026-11-21T13:33:58.801Z",
+    "user": [
+      "customer@pharmacare.in"
+    ],
+    "user_name": "Amit Kumar",
+    "user_role": "customer",
+    "action": "USER_LOGIN",
+    "resource_type": "User",
+    "resource_id": "5",
+    "details": {
+      "email": "customer@pharmacare.in",
+      "role": "customer"
+    },
+    "ip_address": "127.0.0.1"
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-21T13:34:05.707Z",
+    "updated_at": "2026-11-21T13:34:05.707Z",
+    "user": [
+      "staff@pharmacare.in"
+    ],
+    "user_name": "Priya Patel (Pharmacist)",
+    "user_role": "staff",
+    "action": "USER_LOGIN",
+    "resource_type": "User",
+    "resource_id": "3",
+    "details": {
+      "email": "staff@pharmacare.in",
+      "role": "staff"
+    },
+    "ip_address": "127.0.0.1"
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-11-21T13:37:23.724Z",
+    "updated_at": "2026-11-21T13:37:23.724Z",
+    "user": [
+      "admin@pharmacare.in"
+    ],
+    "user_name": "Dr. Rajesh Sharma",
+    "user_role": "admin",
+    "action": "USER_LOGIN",
+    "resource_type": "User",
+    "resource_id": "1",
+    "details": {
+      "email": "admin@pharmacare.in",
+      "role": "admin"
+    },
+    "ip_address": "127.0.0.1"
+  }
+},
+{
+  "model": "auditing.auditlog",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-11-21T13:37:25.909Z",
+    "updated_at": "2026-11-21T13:37:25.909Z",
+    "user": [
+      "customer@pharmacare.in"
+    ],
+    "user_name": "Amit Kumar",
+    "user_role": "customer",
+    "action": "USER_LOGIN",
+    "resource_type": "User",
+    "resource_id": "5",
+    "details": {
+      "email": "customer@pharmacare.in",
+      "role": "customer"
+    },
+    "ip_address": "127.0.0.1"
+  }
+}
+]

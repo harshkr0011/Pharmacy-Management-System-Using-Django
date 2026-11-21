@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: pharmacare_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: pharmacare
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  web:
+    build: .
+    container_name: pharmacare_app
+    restart: always
+    environment:
+      DJANGO_DEBUG: "false"
+      DJANGO_SECRET_KEY: "production-secure-pharmacare-key-replace-in-env"
+      DB_ENGINE: postgresql
+      DB_NAME: pharmacare
+      DB_USER: postgres
+      DB_PASSWORD: postgrespassword
+      DB_HOST: db
+      DB_PORT: "5432"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:
