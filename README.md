@@ -1,5 +1,11 @@
 # PharmaCare – Pharmacy Management System
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render-brightgreen?style=for-the-badge&logo=render)](https://pharmacy-management-system-using-django.onrender.com/login)
+[![Django](https://img.shields.io/badge/Backend-Django%205%20%7C%20DRF-092E20?style=for-the-badge&logo=django)](https://www.djangoproject.com/)
+[![React](https://img.shields.io/badge/Frontend-React%2018%20%7C%20Tailwind-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+
+> 🌐 **Live Web Application**: [https://pharmacy-management-system-using-django.onrender.com/login](https://pharmacy-management-system-using-django.onrender.com/login)
+>
 > **Enterprise-grade, Indian-localized Pharmacy Management System** built with **React.js 18 (Vite)** + **Tailwind CSS** on the frontend, and **Python 3.12** + **Django 5.x** + **Django REST Framework (DRF)** on the backend.
 > Enforces strict **First-Expiry, First-Out (FEFO)** batch allocation, multi-batch expiry tracking, atomic sales transactions, automated stock movement ledgers, GST tax compliance, and comprehensive role-based access control (RBAC).
 >
