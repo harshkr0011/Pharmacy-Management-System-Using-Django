@@ -149,9 +149,12 @@ const ReportsAnalytics = () => {
               </div>
 
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex justify-between items-center">
-                <span className="font-semibold text-slate-700">Damage / Disposal Adjustments:</span>
+                <span className="font-semibold text-slate-700">Damage / Disposal / Manual Adjustments:</span>
                 <span className="font-bold text-amber-600 font-mono text-sm">
-                  {(breakdown['ADJUSTMENT_DAMAGE']?.totalQuantity || 0) + (breakdown['ADJUSTMENT_EXPIRED']?.totalQuantity || 0)} units
+                  {(breakdown['ADJUSTMENT_DAMAGE']?.totalQuantity || 0) +
+                    (breakdown['ADJUSTMENT_EXPIRED']?.totalQuantity || 0) +
+                    (breakdown['ADJUSTMENT_MANUAL']?.totalQuantity || 0)}{' '}
+                  units
                 </span>
               </div>
 

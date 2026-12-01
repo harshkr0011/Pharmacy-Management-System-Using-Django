@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
   LayoutDashboard,
@@ -12,6 +12,7 @@ import {
   RotateCcw,
   BarChart3,
   FileClock,
+  Users,
   Calculator,
   BellRing,
   ShoppingBasket,
@@ -22,6 +23,7 @@ import {
 
 const Sidebar = ({ isOpen, onClose }) => {
   const { role, quickLogin } = useAuth();
+  const navigate = useNavigate();
 
   const adminLinks = [
     { name: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
@@ -34,6 +36,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'Returns', path: '/admin/returns', icon: RotateCcw },
     { name: 'Reports & Analytics', path: '/admin/reports', icon: BarChart3 },
     { name: 'Audit Logs', path: '/admin/audit-logs', icon: FileClock },
+    { name: 'Staff & Users', path: '/admin/users', icon: Users },
   ];
 
   const staffLinks = [
@@ -64,6 +67,9 @@ const Sidebar = ({ isOpen, onClose }) => {
   const handleDemoSwitch = async (targetRole) => {
     try {
       await quickLogin(targetRole);
+      if (targetRole === 'admin') navigate('/admin/dashboard');
+      else if (targetRole === 'staff') navigate('/staff/dashboard');
+      else navigate('/shop');
       if (onClose) onClose();
     } catch (err) {
       console.error('Demo switch error:', err);

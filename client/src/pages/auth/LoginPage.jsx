@@ -1,15 +1,59 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Pill, Lock, Mail, ArrowRight, Sparkles } from 'lucide-react';
+import { Pill, Lock, Mail, ArrowRight, Sparkles, ShieldCheck, UserCheck, User } from 'lucide-react';
+
+const ROLE_OPTIONS = [
+  {
+    id: 'admin',
+    label: 'Admin',
+    subtitle: 'Full Control',
+    email: 'admin@pharmacare.in',
+    password: 'Admin@123',
+    icon: ShieldCheck,
+    activeClass: 'border-purple-500 bg-purple-50 text-purple-700 shadow-xs',
+  },
+  {
+    id: 'staff',
+    label: 'Staff (POS)',
+    subtitle: 'Billing & Stock',
+    email: 'staff@pharmacare.in',
+    password: 'Staff@123',
+    icon: UserCheck,
+    activeClass: 'border-blue-500 bg-blue-50 text-blue-700 shadow-xs',
+  },
+  {
+    id: 'customer',
+    label: 'Customer',
+    subtitle: 'Shop & Orders',
+    email: 'customer@pharmacare.in',
+    password: 'Customer@123',
+    icon: User,
+    activeClass: 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs',
+  },
+];
 
 const LoginPage = () => {
+  const [selectedRole, setSelectedRole] = useState('admin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { login, quickLogin } = useAuth();
   const navigate = useNavigate();
+
+  const currentRoleMeta = ROLE_OPTIONS.find((r) => r.id === selectedRole) || ROLE_OPTIONS[0];
+
+  const handleRoleSelect = (roleOption) => {
+    setSelectedRole(roleOption.id);
+    setError('');
+  };
+
+  const handleFillDemo = () => {
+    setEmail(currentRoleMeta.email);
+    setPassword(currentRoleMeta.password);
+    setError('');
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,6 +72,7 @@ const LoginPage = () => {
   };
 
   const handleQuick = async (role) => {
+    setSelectedRole(role);
     setError('');
     setIsLoading(true);
     try {
@@ -36,7 +81,7 @@ const LoginPage = () => {
       else if (user.role === 'staff') navigate('/staff/dashboard');
       else navigate('/shop');
     } catch (err) {
-      setError(err.message || 'Demo login failed');
+      setError(err.response?.data?.message || err.message || 'Demo login failed');
     } finally {
       setIsLoading(false);
     }
@@ -108,6 +153,49 @@ const LoginPage = () => {
 
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                  Login As
+                </label>
+                <button
+                  type="button"
+                  onClick={handleFillDemo}
+                  className="text-[11px] font-semibold text-brand-600 hover:text-brand-700 hover:underline"
+                >
+                  Fill {currentRoleMeta.label} Demo Credentials
+                </button>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {ROLE_OPTIONS.map((roleOpt) => {
+                  const Icon = roleOpt.icon;
+                  const isSelected = selectedRole === roleOpt.id;
+                  return (
+                    <button
+                      key={roleOpt.id}
+                      type="button"
+                      onClick={() => handleRoleSelect(roleOpt)}
+                      className={`p-2 rounded-xl border text-left transition-all ${
+                        isSelected
+                          ? roleOpt.activeClass
+                          : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5 text-xs font-bold">
+                        <Icon className="w-3.5 h-3.5 shrink-0" />
+                        <span>{roleOpt.label}</span>
+                      </div>
+                      <div className="text-[10px] opacity-75 mt-0.5 truncate">{roleOpt.subtitle}</div>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="mt-1.5 text-[11px] text-slate-500">
+                Demo {currentRoleMeta.label}: <span className="font-mono text-slate-700">{currentRoleMeta.email}</span> /{' '}
+                <span className="font-mono text-slate-700">{currentRoleMeta.password}</span>
+              </p>
+            </div>
+
+            <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Email Address
               </label>
@@ -120,7 +208,7 @@ const LoginPage = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@pharmacare.in"
+                  placeholder={currentRoleMeta.email}
                   className="block w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all text-slate-900 placeholder-slate-400"
                 />
               </div>
@@ -163,7 +251,7 @@ const LoginPage = () => {
           <div className="mt-6 text-center text-xs text-slate-500">
             Don't have an account?{' '}
             <Link to="/register" className="font-semibold text-brand-600 hover:text-brand-700">
-              Register as Customer
+              Register Account (Customer / Staff)
             </Link>
           </div>
         </div>

@@ -11,6 +11,7 @@ const PurchaseManagement = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPO, setSelectedPO] = useState(null);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
+  const [modalError, setModalError] = useState('');
 
   // PO Form state
   const [supplierId, setSupplierId] = useState('');
@@ -33,7 +34,7 @@ const PurchaseManagement = () => {
       const [purRes, supRes, medRes] = await Promise.all([
         api.get('/purchases'),
         api.get('/suppliers'),
-        api.get('/medicines'),
+        api.get('/medicines?limit=100'),
       ]);
       if (purRes.data?.success) setPurchases(purRes.data.purchases);
       if (supRes.data?.success) setSuppliers(supRes.data.suppliers);
@@ -49,35 +50,31 @@ const PurchaseManagement = () => {
     loadData();
   }, []);
 
+  const makeDefaultItem = () => {
+    const firstMed = medicines[0];
+    const sellPrice = firstMed?.price ?? 8.0;
+    const buyPrice = firstMed?.price ? Number((firstMed.price * 0.6).toFixed(2)) : 5.0;
+    return {
+      medicine: firstMed?._id || '',
+      batchNumber: `BATCH-${Math.floor(1000 + Math.random() * 9000)}`,
+      quantity: 50,
+      purchasePrice: buyPrice,
+      sellingPrice: sellPrice,
+      expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+    };
+  };
+
   const handleOpenNewPO = () => {
+    setModalError('');
     setSupplierId(suppliers[0]?._id || '');
     setTaxAmount(0);
     setNotes('');
-    setItems([
-      {
-        medicine: medicines[0]?._id || '',
-        batchNumber: `BATCH-${Math.floor(1000 + Math.random() * 9000)}`,
-        quantity: 50,
-        purchasePrice: medicines[0]?.price ? medicines[0].price * 0.6 : 5.0,
-        sellingPrice: medicines[0]?.price || 8.0,
-        expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      },
-    ]);
+    setItems([makeDefaultItem()]);
     setIsModalOpen(true);
   };
 
   const handleAddItemRow = () => {
-    setItems([
-      ...items,
-      {
-        medicine: medicines[0]?._id || '',
-        batchNumber: `BATCH-${Math.floor(1000 + Math.random() * 9000)}`,
-        quantity: 50,
-        purchasePrice: 5.0,
-        sellingPrice: 8.0,
-        expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      },
-    ]);
+    setItems([...items, makeDefaultItem()]);
   };
 
   const handleRemoveItemRow = (index) => {
@@ -106,6 +103,7 @@ const PurchaseManagement = () => {
 
   const handleSubmitPO = async (e) => {
     e.preventDefault();
+    setModalError('');
     try {
       await api.post('/purchases', {
         supplier: supplierId,
@@ -117,7 +115,7 @@ const PurchaseManagement = () => {
       setIsModalOpen(false);
       loadData();
     } catch (err) {
-      setFeedback({ type: 'error', text: err.response?.data?.message || 'Failed to create purchase order' });
+      setModalError(err.response?.data?.message || 'Failed to create purchase order');
     }
   };
 
@@ -201,6 +199,11 @@ const PurchaseManagement = () => {
         maxWidth="max-w-4xl"
       >
         <form onSubmit={handleSubmitPO} className="space-y-4 text-xs">
+          {modalError && (
+            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
+              {modalError}
+            </div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div>
               <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1">
@@ -290,7 +293,7 @@ const PurchaseManagement = () => {
                       type="number"
                       step="0.01"
                       required
-                      min={0}
+                      min={0.01}
                       value={it.purchasePrice}
                       onChange={(e) => handleItemChange(idx, 'purchasePrice', parseFloat(e.target.value) || 0)}
                       className="w-full p-1.5 bg-white border border-slate-200 rounded-lg text-xs"

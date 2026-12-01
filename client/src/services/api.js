@@ -24,10 +24,11 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      // If unauthorized on protected route, clear token
+      // If unauthorized on protected route, clear token and notify AuthContext
       if (!window.location.pathname.includes('/login') && !window.location.pathname.includes('/register')) {
         localStorage.removeItem('pharmacare_token');
         localStorage.removeItem('pharmacare_user');
+        window.dispatchEvent(new Event('pharmacare:unauthorized'));
       }
     }
     return Promise.reject(error);

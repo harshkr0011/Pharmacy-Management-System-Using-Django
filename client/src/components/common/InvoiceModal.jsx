@@ -1,8 +1,19 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Modal from './Modal';
 import { Printer, Pill, CheckCircle2 } from 'lucide-react';
 
 const InvoiceModal = ({ isOpen, onClose, invoice }) => {
+  useEffect(() => {
+    if (isOpen && invoice) {
+      document.body.classList.add('has-printable-invoice');
+    } else {
+      document.body.classList.remove('has-printable-invoice');
+    }
+    return () => {
+      document.body.classList.remove('has-printable-invoice');
+    };
+  }, [isOpen, invoice]);
+
   if (!invoice) return null;
 
   const handlePrint = () => {
@@ -62,14 +73,14 @@ const InvoiceModal = ({ isOpen, onClose, invoice }) => {
           <div className="text-left sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-200/60">
             <span className="text-slate-600 font-semibold uppercase tracking-wider block mb-1">Transaction Details:</span>
             <p className="text-slate-700">Payment: <span className="font-semibold uppercase text-slate-900">{invoice.paymentMethod || 'Cash'}</span></p>
-            <p className="text-slate-700">Cashier: <span className="font-semibold text-slate-900">{invoice.billedBy || 'Staff'}</span></p>
+            <p className="text-slate-700">Cashier: <span className="font-semibold text-slate-900">{invoice.billedBy || invoice.createdBy?.name || 'Staff'}</span></p>
             <p className="text-slate-700">Inventory Allocation: <span className="font-semibold text-brand-600">FEFO Engine</span></p>
           </div>
         </div>
 
         {/* Itemized Table */}
-        <div className="border border-slate-200 rounded-xl overflow-x-auto mb-6">
-          <table className="min-w-[480px] w-full divide-y divide-slate-200 text-left text-xs">
+        <div className="border border-slate-200 rounded-xl overflow-x-auto print:overflow-visible mb-6">
+          <table className="min-w-[480px] print:min-w-0 w-full divide-y divide-slate-200 text-left text-xs">
             <thead className="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider">
               <tr>
                 <th className="py-2.5 px-3">Item / Medicine</th>

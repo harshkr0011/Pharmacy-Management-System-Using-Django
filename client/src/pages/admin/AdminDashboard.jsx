@@ -132,7 +132,7 @@ const AdminDashboard = () => {
         />
         <StatCard
           title="Near Expiry"
-          value={(alertSummary?.criticalExpiryCount ?? 0) + (alertSummary?.expiredCount ?? 0)}
+          value={(alertSummary?.criticalCount ?? 0) + (alertSummary?.expiredCount ?? 0)}
           subtitle={`${alertSummary?.expiredCount ?? 0} already expired`}
           icon={Clock}
           color={(alertSummary?.expiredCount ?? 0) > 0 ? 'rose' : 'amber'}
@@ -226,11 +226,11 @@ const AdminDashboard = () => {
               )}
 
               {/* Critical near expiry */}
-              {alertSummary?.criticalExpiryCount > 0 && (
+              {(alertSummary?.criticalCount ?? 0) > 0 && (
                 <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-bold text-amber-800">Critical Expiry (&lt; 30 Days)</span>
-                    <Badge variant="warning">{alertSummary.criticalExpiryCount} batches</Badge>
+                    <Badge variant="warning">{alertSummary.criticalCount} batches</Badge>
                   </div>
                   <p className="text-[11px] text-amber-700">
                     Allocated first via FEFO engine to prevent inventory write-offs.
@@ -239,11 +239,11 @@ const AdminDashboard = () => {
               )}
 
               {/* Low stock alert */}
-              {alertSummary?.lowStockCount > 0 && (
+              {(alertSummary?.lowStockCount ?? 0) + (alertSummary?.outOfStockCount ?? 0) > 0 && (
                 <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-xl">
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-bold text-blue-800">Medicines Below Reorder Level</span>
-                    <Badge variant="info">{alertSummary.lowStockCount} items</Badge>
+                    <Badge variant="info">{(alertSummary?.lowStockCount ?? 0) + (alertSummary?.outOfStockCount ?? 0)} items</Badge>
                   </div>
                   <p className="text-[11px] text-blue-700">
                     Stock dropped below threshold. Generate purchase orders to replenish.
@@ -251,7 +251,11 @@ const AdminDashboard = () => {
                 </div>
               )}
 
-              {alertSummary?.totalActionRequired === 0 && (
+              {(alertSummary?.expiredCount ?? 0) +
+                (alertSummary?.criticalCount ?? 0) +
+                (alertSummary?.lowStockCount ?? 0) +
+                (alertSummary?.outOfStockCount ?? 0) ===
+                0 && (
                 <div className="p-6 text-center text-slate-400 text-xs">
                   All inventory batches are healthy with non-negative stock and no pending expiry alerts.
                 </div>

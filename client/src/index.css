@@ -45,24 +45,29 @@
 
 /* Print styles for invoices */
 @media print {
+  @page {
+    margin: 12mm;
+  }
   body {
     background: white !important;
     color: black !important;
+    overflow: visible !important;
+    height: auto !important;
   }
-  body * {
-    visibility: hidden;
+  body.has-printable-invoice #root {
+    display: none !important;
   }
   #printable-invoice, #printable-invoice * {
     visibility: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   #printable-invoice {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    margin: 0;
-    padding: 16px;
-    background: white;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
     border: none !important;
     box-shadow: none !important;
   }

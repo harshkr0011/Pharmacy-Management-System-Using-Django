@@ -1,4 +1,4 @@
-import random
+import uuid
 from django.db import transaction
 from django.utils import timezone
 from rest_framework import status
@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsAdminUserRole
 from apps.catalog.models import Medicine
+from apps.common.utils import parse_aware_datetime, parse_int_id
 from apps.inventory.models import Batch
 from apps.inventory.services import sync_medicine_quantity
 from apps.suppliers.models import Supplier
@@ -34,12 +35,24 @@ class PurchaseListCreateView(APIView):
         )
 
     def post(self, request):
-        supplier_id = request.data.get("supplier")
+        raw_supplier = request.data.get("supplier") or request.data.get("supplierId")
         items = request.data.get("items")
-        tax_amount = float(request.data.get("taxAmount") or 0)
-        notes = (request.data.get("notes") or "").strip()
+        try:
+            tax_amount = float(request.data.get("taxAmount") or 0)
+        except (TypeError, ValueError):
+            return Response(
+                {"success": False, "message": "taxAmount must be a valid number."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if tax_amount < 0:
+            return Response(
+                {"success": False, "message": "taxAmount cannot be negative."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        raw_notes = request.data.get("notes")
+        notes = raw_notes.strip() if isinstance(raw_notes, str) else ""
 
-        if not supplier_id:
+        if not raw_supplier:
             return Response(
                 {"success": False, "message": "Supplier is required for purchase orders."},
                 status=status.HTTP_400_BAD_REQUEST,
@@ -51,6 +64,13 @@ class PurchaseListCreateView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        supplier_id = parse_int_id(raw_supplier)
+        if supplier_id is None:
+            return Response(
+                {"success": False, "message": "Valid supplier ID is required."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         supplier = Supplier.objects.filter(pk=supplier_id).first()
         if not supplier:
             return Response(
@@ -58,94 +78,136 @@ class PurchaseListCreateView(APIView):
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        date_str = timezone.now().strftime("%Y%m%d")
-        rand_num = random.randint(1000, 9999)
-        purchase_number = f"PO-{date_str}-{rand_num}"
+        # Validate ALL items before any DB write so invalid items never leave partial batch mutations
+        subtotal = 0.0
+        validated_items = []
+        for item in items:
+            if not isinstance(item, dict):
+                return Response(
+                    {"success": False, "message": "Each purchase item must be an object."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
 
-        with transaction.atomic():
-            subtotal = 0
-            processed_items = []
-            batches_to_update = []
-            movements_to_create = []
+            raw_medicine = item.get("medicine") or item.get("medicineId")
+            medicine_id = parse_int_id(raw_medicine)
+            raw_batch = item.get("batchNumber")
+            batch_number = raw_batch.strip().upper() if isinstance(raw_batch, str) else ""
 
-            for item in items:
-                medicine_id = item.get("medicine") or item.get("medicineId")
-                batch_number = (item.get("batchNumber") or "").strip().upper()
+            try:
                 quantity = int(item.get("quantity") or 0)
                 purchase_price = float(item.get("purchasePrice") or 0)
-                expiry_date_str = item.get("expiryDate")
-                selling_price = item.get("sellingPrice")
+            except (TypeError, ValueError):
+                return Response(
+                    {"success": False, "message": "quantity and purchasePrice must be valid numbers."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
 
-                if (
-                    not medicine_id
-                    or not batch_number
-                    or quantity <= 0
-                    or purchase_price <= 0
-                    or not expiry_date_str
-                ):
+            expiry_date_str = item.get("expiryDate")
+            selling_price = item.get("sellingPrice")
+
+            if (
+                medicine_id is None
+                or not batch_number
+                or quantity <= 0
+                or purchase_price <= 0
+                or not expiry_date_str
+            ):
+                return Response(
+                    {
+                        "success": False,
+                        "message": "Each item requires valid medicine, batchNumber, quantity > 0, purchasePrice > 0, and expiryDate.",
+                    },
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            expiry_dt = parse_aware_datetime(expiry_date_str, end_of_day=True, field_name="expiryDate")
+
+            medicine = Medicine.objects.filter(pk=medicine_id).first()
+            if not medicine:
+                return Response(
+                    {"success": False, "message": f"Medicine with ID {medicine_id} not found."},
+                    status=status.HTTP_404_NOT_FOUND,
+                )
+
+            if selling_price is not None and selling_price != "":
+                try:
+                    final_selling_price = float(selling_price)
+                except (TypeError, ValueError):
                     return Response(
-                        {
-                            "success": False,
-                            "message": "Each item requires medicine, batchNumber, valid quantity > 0, purchasePrice > 0, and expiryDate.",
-                        },
+                        {"success": False, "message": "sellingPrice must be a valid number."},
                         status=status.HTTP_400_BAD_REQUEST,
                     )
-
-                medicine = Medicine.objects.filter(pk=medicine_id).first()
-                if not medicine:
+                if final_selling_price < 0:
                     return Response(
-                        {"success": False, "message": f"Medicine with ID {medicine_id} not found."},
-                        status=status.HTTP_404_NOT_FOUND,
+                        {"success": False, "message": "sellingPrice cannot be negative."},
+                        status=status.HTTP_400_BAD_REQUEST,
                     )
+            else:
+                final_selling_price = float(medicine.price if medicine.price else purchase_price * 1.25)
 
-                item_subtotal = quantity * purchase_price
-                subtotal += item_subtotal
-                final_selling_price = float(
-                    selling_price
-                    if selling_price is not None
-                    else (medicine.price if medicine.price else purchase_price * 1.25)
+            item_subtotal = quantity * purchase_price
+            subtotal += item_subtotal
+
+            validated_items.append(
+                {
+                    "medicine": medicine,
+                    "batch_number": batch_number,
+                    "quantity": quantity,
+                    "purchase_price": purchase_price,
+                    "selling_price": final_selling_price,
+                    "expiry_date": expiry_dt,
+                    "subtotal": item_subtotal,
+                }
+            )
+
+        now = timezone.now()
+        date_str = timezone.localtime(now).strftime("%Y%m%d")
+        purchase_number = f"PO-{date_str}-{uuid.uuid4().hex[:6].upper()}"
+
+        with transaction.atomic():
+            processed_items = []
+            movements_to_create = []
+            synced_medicines = {}
+
+            for item in validated_items:
+                medicine = item["medicine"]
+                batch_number = item["batch_number"]
+                quantity = item["quantity"]
+                purchase_price = item["purchase_price"]
+                final_selling_price = item["selling_price"]
+                expiry_dt = item["expiry_date"]
+                batch_status = "expired" if expiry_dt <= now else "active"
+
+                existing_batch = (
+                    Batch.objects.select_for_update()
+                    .filter(medicine=medicine, batch_number=batch_number)
+                    .first()
                 )
-
-                processed_items.append(
-                    {
-                        "medicine": medicine,
-                        "batch_number": batch_number,
-                        "quantity": quantity,
-                        "purchase_price": purchase_price,
-                        "selling_price": final_selling_price,
-                        "expiry_date": expiry_date_str,
-                        "subtotal": item_subtotal,
-                    }
-                )
-
-                # Batch find or create
-                batch, created = Batch.objects.get_or_create(
-                    medicine=medicine,
-                    batch_number=batch_number,
-                    defaults={
-                        "supplier": supplier,
-                        "quantity": quantity,
-                        "initial_quantity": quantity,
-                        "purchase_price": purchase_price,
-                        "selling_price": final_selling_price,
-                        "expiry_date": expiry_date_str,
-                        "status": "active",
-                    },
-                )
-
-                if not created:
+                if existing_batch:
+                    batch = existing_batch
                     batch.quantity += quantity
+                    batch.initial_quantity += quantity
                     batch.purchase_price = purchase_price
                     batch.selling_price = final_selling_price
-                    batch.expiry_date = expiry_date_str
+                    batch.expiry_date = expiry_dt
                     batch.supplier = supplier
-                    if batch.quantity > 0:
-                        batch.status = "active"
+                    batch.status = "depleted" if batch.quantity == 0 else batch_status
                     batch.save()
                 else:
-                    batch.save()
+                    batch = Batch.objects.create(
+                        medicine=medicine,
+                        batch_number=batch_number,
+                        supplier=supplier,
+                        quantity=quantity,
+                        initial_quantity=quantity,
+                        purchase_price=purchase_price,
+                        selling_price=final_selling_price,
+                        expiry_date=expiry_dt,
+                        status=batch_status,
+                    )
 
-                sync_medicine_quantity(medicine)
+                synced_medicines[medicine.pk] = medicine
+                processed_items.append(item)
 
                 movements_to_create.append(
                     {
@@ -159,6 +221,9 @@ class PurchaseListCreateView(APIView):
                         "performed_by": request.user,
                     }
                 )
+
+            for med in synced_medicines.values():
+                sync_medicine_quantity(med)
 
             total_amount = round(subtotal + tax_amount, 2)
 

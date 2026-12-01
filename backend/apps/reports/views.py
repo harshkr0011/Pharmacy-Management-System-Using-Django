@@ -11,6 +11,7 @@ from apps.auditing.models import StockMovement
 from apps.catalog.models import Medicine
 from apps.inventory.models import Batch
 from apps.inventory.services import get_inventory_alerts
+from apps.returns.models import ReturnRecord
 from apps.sales.models import Sale, SaleItem, SaleItemAllocation
 from apps.suppliers.models import Supplier
 
@@ -19,7 +20,8 @@ class ReportDashboardView(APIView):
     permission_classes = [IsStaffOrAdmin]
 
     def get(self, request):
-        today_start = timezone.now().replace(hour=0, minute=0, second=0, microsecond=0)
+        now = timezone.now()
+        today_start = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0)
 
         total_medicines = Medicine.objects.filter(status="unarchived").count()
         total_suppliers = Supplier.objects.filter(is_active=True).count()
@@ -32,7 +34,7 @@ class ReportDashboardView(APIView):
         today_sales = today_sales_agg["total"] or 0
         today_orders_count = today_sales_agg["count"] or 0
 
-        active_batches = Batch.objects.filter(quantity__gt=0)
+        active_batches = Batch.objects.filter(quantity__gt=0, expiry_date__gt=now)
         total_stock_units = active_batches.aggregate(total=Sum("quantity"))["total"] or 0
 
         valuation_agg = active_batches.aggregate(
@@ -67,7 +69,14 @@ class ReportSalesView(APIView):
     permission_classes = [IsAdminUserRole]
 
     def get(self, request):
-        days = int(request.query_params.get("days", 30))
+        try:
+            days = int(request.query_params.get("days", 30))
+        except (TypeError, ValueError):
+            return Response(
+                {"success": False, "message": "days must be a valid integer."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        days = max(1, min(3650, days))
         start_date = timezone.now() - timedelta(days=days)
 
         # 1. Daily time-series
@@ -115,17 +124,28 @@ class ReportSalesView(APIView):
             for r in top_rows
         ]
 
-        # 3. Profitability calculation based on batch allocation prices
-        profit_agg = SaleItemAllocation.objects.filter(
+        # 3. Profitability calculation based on net sales & batch allocation COGS
+        sales_rev_agg = Sale.objects.filter(
+            created_at__gte=start_date,
+            status__in=["completed", "partially_refunded"],
+        ).aggregate(
+            sub=Sum("subtotal"),
+            disc=Sum("discount"),
+        )
+        returns_agg = ReturnRecord.objects.filter(
+            created_at__gte=start_date,
+            status="completed",
+        ).aggregate(ref=Sum("total_refund"))
+
+        cost_agg = SaleItemAllocation.objects.filter(
             sale_item__sale__created_at__gte=start_date,
             sale_item__sale__status__in=["completed", "partially_refunded"],
         ).aggregate(
-            total_rev=Sum(F("quantity") * F("selling_price")),
             total_cost=Sum(F("quantity") * F("purchase_price")),
         )
 
-        rev = profit_agg["total_rev"] or 0
-        cost = profit_agg["total_cost"] or 0
+        rev = max(0.0, (sales_rev_agg["sub"] or 0) - (sales_rev_agg["disc"] or 0) - (returns_agg["ref"] or 0))
+        cost = cost_agg["total_cost"] or 0
         gross_profit = rev - cost
         profit_margin = (gross_profit / rev * 100) if rev > 0 else 0
 

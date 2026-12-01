@@ -19,6 +19,7 @@ import SalesRecords from './pages/admin/SalesRecords';
 import ReturnsManagement from './pages/admin/ReturnsManagement';
 import ReportsAnalytics from './pages/admin/ReportsAnalytics';
 import AuditLogs from './pages/admin/AuditLogs';
+import UserManagement from './pages/admin/UserManagement';
 
 // Staff Pages
 import StaffDashboard from './pages/staff/StaffDashboard';
@@ -156,6 +157,14 @@ function App() {
           element={
             <ProtectedRoute allowedRoles={['admin']}>
               <AuditLogs />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/users"
+          element={
+            <ProtectedRoute allowedRoles={['admin']}>
+              <UserManagement />
             </ProtectedRoute>
           }
         />

@@ -31,7 +31,7 @@ const PointOfSale = () => {
 
   const loadMedicines = async () => {
     try {
-      const res = await api.get(`/medicines?search=${encodeURIComponent(search)}`);
+      const res = await api.get(`/medicines?search=${encodeURIComponent(search)}&limit=100`);
       if (res.data?.success) setMedicines(res.data.medicines);
     } catch (err) {
       console.error(err);
@@ -39,7 +39,10 @@ const PointOfSale = () => {
   };
 
   useEffect(() => {
-    loadMedicines();
+    const timer = setTimeout(() => {
+      loadMedicines();
+    }, 150);
+    return () => clearTimeout(timer);
   }, [search]);
 
   const handleAddToCart = (med) => {
@@ -67,7 +70,7 @@ const PointOfSale = () => {
           genericName: med.genericName,
           sku: med.sku,
           price: med.price,
-          taxRate: med.taxRate || 5,
+          taxRate: med.taxRate ?? 5,
           eligibleStock: med.eligibleStock,
           quantity: 1,
         },
@@ -101,7 +104,8 @@ const PointOfSale = () => {
   // Calculations
   const subtotal = cart.reduce((acc, it) => acc + it.price * it.quantity, 0);
   const taxAmount = cart.reduce((acc, it) => acc + (it.price * it.quantity * it.taxRate) / 100, 0);
-  const totalAmount = Math.max(0, subtotal + taxAmount - Number(discount || 0));
+  const safeDiscount = Math.max(0, Number(discount || 0));
+  const totalAmount = Math.max(0, subtotal + taxAmount - safeDiscount);
 
   const handleCheckout = async (e) => {
     e.preventDefault();
@@ -126,7 +130,7 @@ const PointOfSale = () => {
             unitPrice: it.price,
           })),
           paymentMethod,
-          discount: Number(discount) || 0,
+          discount: safeDiscount,
           customerInfo: {
             name: customerName.trim() || 'Walk-in Customer',
             phone: customerPhone.trim(),
@@ -401,7 +405,7 @@ const PointOfSale = () => {
                   type="number"
                   min={0}
                   value={discount}
-                  onChange={(e) => setDiscount(parseFloat(e.target.value) || 0)}
+                  onChange={(e) => setDiscount(Math.max(0, parseFloat(e.target.value) || 0))}
                   className="w-20 p-1 bg-slate-50 border border-slate-200 rounded text-right text-xs"
                 />
               </div>

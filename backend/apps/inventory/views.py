@@ -1,10 +1,12 @@
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsStaffOrAdmin
+from apps.common.utils import parse_int_id
 from .models import Batch
 from .serializers import BatchSerializer
 from .services import get_inventory_alerts, sync_medicine_quantity
@@ -20,10 +22,22 @@ class BatchInventoryView(APIView):
         qs = Batch.objects.all().select_related("medicine", "supplier", "medicine__category")
 
         if medicine_id:
-            qs = qs.filter(medicine_id=medicine_id)
+            parsed_medicine_id = parse_int_id(medicine_id)
+            if parsed_medicine_id is None:
+                return Response(
+                    {"success": False, "message": "Invalid medicineId filter."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            qs = qs.filter(medicine_id=parsed_medicine_id)
 
         if status_filter and status_filter != "all":
-            qs = qs.filter(status=status_filter)
+            now = timezone.now()
+            if status_filter == "expired":
+                qs = qs.filter(Q(status="expired") | Q(expiry_date__lte=now))
+            elif status_filter == "active":
+                qs = qs.filter(status="active", quantity__gt=0, expiry_date__gt=now)
+            else:
+                qs = qs.filter(status=status_filter)
 
         batches = list(qs.order_by("expiry_date"))
 
@@ -50,9 +64,17 @@ class InventoryAdjustView(APIView):
 
     def post(self, request):
         batch_id = request.data.get("batchId")
-        adjustment_type = (request.data.get("adjustmentType") or "DAMAGE").strip().upper()
+        raw_type = request.data.get("adjustmentType")
+        adjustment_type = raw_type.strip().upper() if isinstance(raw_type, str) and raw_type.strip() else "DAMAGE"
         quantity_change = request.data.get("quantityChange")
-        reason = (request.data.get("reason") or "").strip()
+        raw_reason = request.data.get("reason")
+        reason = raw_reason.strip() if isinstance(raw_reason, str) else ""
+
+        if adjustment_type not in ("DAMAGE", "EXPIRED", "MANUAL"):
+            return Response(
+                {"success": False, "message": "Invalid adjustmentType. Expected DAMAGE, EXPIRED, or MANUAL."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         # Requirement: Reason is strictly mandatory!
         if not reason:
@@ -70,6 +92,13 @@ class InventoryAdjustView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        parsed_batch_id = parse_int_id(batch_id)
+        if parsed_batch_id is None:
+            return Response(
+                {"success": False, "message": "Invalid batch ID."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         try:
             qty_change = int(quantity_change)
         except (TypeError, ValueError):
@@ -84,8 +113,17 @@ class InventoryAdjustView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        if adjustment_type in ("DAMAGE", "EXPIRED") and qty_change > 0:
+            return Response(
+                {
+                    "success": False,
+                    "message": f"{adjustment_type} adjustments must use a negative quantityChange to deduct stock.",
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         with transaction.atomic():
-            batch = Batch.objects.select_for_update().filter(pk=batch_id).select_related("medicine").first()
+            batch = Batch.objects.select_for_update().filter(pk=parsed_batch_id).select_related("medicine").first()
             if not batch:
                 return Response(
                     {"success": False, "message": "Batch not found."},

@@ -11,6 +11,7 @@ const BatchInventory = () => {
   const [isAdjustModalOpen, setIsAdjustModalOpen] = useState(false);
   const [selectedBatch, setSelectedBatch] = useState(null);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
+  const [modalError, setModalError] = useState('');
 
   // Adjustment form
   const [adjustData, setAdjustData] = useState({
@@ -37,6 +38,7 @@ const BatchInventory = () => {
 
   const handleOpenAdjust = (b) => {
     setSelectedBatch(b);
+    setModalError('');
     setAdjustData({
       adjustmentType: 'DAMAGE',
       quantityChange: -1,
@@ -47,8 +49,18 @@ const BatchInventory = () => {
 
   const handleSaveAdjustment = async (e) => {
     e.preventDefault();
+    setModalError('');
+    const qtyChange = Number(adjustData.quantityChange);
     if (!adjustData.reason || adjustData.reason.trim() === '') {
-      setFeedback({ type: 'error', text: 'An explicit audit reason is strictly required for stock adjustment.' });
+      setModalError('An explicit audit reason is strictly required for stock adjustment.');
+      return;
+    }
+    if (!qtyChange) {
+      setModalError('Quantity change must be non-zero.');
+      return;
+    }
+    if (adjustData.adjustmentType !== 'MANUAL' && qtyChange > 0) {
+      setModalError(`${adjustData.adjustmentType} adjustments must be negative deductions.`);
       return;
     }
 
@@ -56,14 +68,14 @@ const BatchInventory = () => {
       await api.post('/inventory/adjust', {
         batchId: selectedBatch._id,
         adjustmentType: adjustData.adjustmentType,
-        quantityChange: Number(adjustData.quantityChange),
+        quantityChange: qtyChange,
         reason: adjustData.reason.trim(),
       });
       setFeedback({ type: 'success', text: 'Stock adjustment recorded and logged in audit ledger.' });
       setIsAdjustModalOpen(false);
       loadBatches();
     } catch (err) {
-      setFeedback({ type: 'error', text: err.response?.data?.message || 'Adjustment failed' });
+      setModalError(err.response?.data?.message || 'Adjustment failed');
     }
   };
 
@@ -189,6 +201,11 @@ const BatchInventory = () => {
         maxWidth="max-w-md"
       >
         <form onSubmit={handleSaveAdjustment} className="space-y-4 text-xs">
+          {modalError && (
+            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
+              {modalError}
+            </div>
+          )}
           <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
             <div className="font-bold text-slate-900 text-sm mb-0.5">{selectedBatch?.medicine?.name}</div>
             <div className="flex justify-between text-slate-500 mt-1">
@@ -207,7 +224,17 @@ const BatchInventory = () => {
             </label>
             <select
               value={adjustData.adjustmentType}
-              onChange={(e) => setAdjustData({ ...adjustData, adjustmentType: e.target.value })}
+              onChange={(e) => {
+                const nextType = e.target.value;
+                setAdjustData((prev) => ({
+                  ...prev,
+                  adjustmentType: nextType,
+                  quantityChange:
+                    nextType !== 'MANUAL' && prev.quantityChange > 0
+                      ? -Math.abs(prev.quantityChange)
+                      : prev.quantityChange,
+                }));
+              }}
               className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"
             >
               <option value="DAMAGE">Damaged Goods (Deduction)</option>
@@ -223,6 +250,7 @@ const BatchInventory = () => {
             <input
               type="number"
               required
+              max={adjustData.adjustmentType !== 'MANUAL' ? -1 : undefined}
               value={adjustData.quantityChange}
               onChange={(e) => setAdjustData({ ...adjustData, quantityChange: parseInt(e.target.value) || 0 })}
               className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-900"

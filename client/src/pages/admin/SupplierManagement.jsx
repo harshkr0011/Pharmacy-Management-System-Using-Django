@@ -17,6 +17,7 @@ const SupplierManagement = () => {
     address: '',
   });
   const [feedback, setFeedback] = useState({ type: '', text: '' });
+  const [modalError, setModalError] = useState('');
 
   const loadSuppliers = async () => {
     try {
@@ -36,12 +37,14 @@ const SupplierManagement = () => {
 
   const handleOpenAdd = () => {
     setEditingSupplier(null);
+    setModalError('');
     setFormData({ name: '', contactPerson: '', email: '', phone: '', address: '' });
     setIsModalOpen(true);
   };
 
   const handleOpenEdit = (s) => {
     setEditingSupplier(s);
+    setModalError('');
     setFormData({
       name: s.name,
       contactPerson: s.contactPerson || '',
@@ -54,6 +57,7 @@ const SupplierManagement = () => {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    setModalError('');
     try {
       if (editingSupplier) {
         await api.put(`/suppliers/${editingSupplier._id}`, formData);
@@ -65,7 +69,7 @@ const SupplierManagement = () => {
       setIsModalOpen(false);
       loadSuppliers();
     } catch (err) {
-      setFeedback({ type: 'error', text: err.response?.data?.message || 'Operation failed' });
+      setModalError(err.response?.data?.message || 'Operation failed');
     }
   };
 
@@ -76,7 +80,7 @@ const SupplierManagement = () => {
         setSelectedPurchases({ supplier: s, list: res.data.purchases });
       }
     } catch (err) {
-      console.error(err);
+      setFeedback({ type: 'error', text: err.response?.data?.message || 'Failed to load supplier purchase history.' });
     }
   };
 
@@ -189,6 +193,11 @@ const SupplierManagement = () => {
         maxWidth="max-w-md"
       >
         <form onSubmit={handleSave} className="space-y-3.5 text-xs">
+          {modalError && (
+            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
+              {modalError}
+            </div>
+          )}
           <div>
             <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1">
               Supplier Organization *

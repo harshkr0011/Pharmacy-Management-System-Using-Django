@@ -76,12 +76,20 @@ const MyOrders = () => {
                   </td>
                 </tr>
               ))}
-              {orders.length === 0 && (
+              {isLoading ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-slate-400">
-                    You have no past orders yet.
+                    Loading your orders...
                   </td>
                 </tr>
+              ) : (
+                orders.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                      You have no past orders yet.
+                    </td>
+                  </tr>
+                )
               )}
             </tbody>
           </table>

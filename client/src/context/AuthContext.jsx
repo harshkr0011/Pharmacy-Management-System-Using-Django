@@ -1,39 +1,72 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import api from '../services/api';
 
 const AuthContext = createContext(null);
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => {
+const loadStoredUser = () => {
+  try {
     const saved = localStorage.getItem('pharmacare_user');
     return saved ? JSON.parse(saved) : null;
-  });
+  } catch {
+    localStorage.removeItem('pharmacare_user');
+    return null;
+  }
+};
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(loadStoredUser);
   const [token, setToken] = useState(() => localStorage.getItem('pharmacare_token'));
   const [isLoading, setIsLoading] = useState(true);
+  const skipNextVerifyRef = useRef(false);
+
+  const logout = useCallback(() => {
+    setToken(null);
+    setUser(null);
+    localStorage.removeItem('pharmacare_token');
+    localStorage.removeItem('pharmacare_user');
+  }, []);
 
   useEffect(() => {
+    const handleUnauthorized = () => logout();
+    window.addEventListener('pharmacare:unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('pharmacare:unauthorized', handleUnauthorized);
+  }, [logout]);
+
+  useEffect(() => {
+    let ignore = false;
     const verifyUser = async () => {
+      if (skipNextVerifyRef.current) {
+        skipNextVerifyRef.current = false;
+        setIsLoading(false);
+        return;
+      }
       if (token) {
         try {
           const res = await api.get('/auth/profile');
-          if (res.data?.success) {
+          if (!ignore && res.data?.success) {
             setUser(res.data.user);
             localStorage.setItem('pharmacare_user', JSON.stringify(res.data.user));
           }
         } catch (err) {
           console.error('[Auth Verify Failed]:', err.message);
-          logout();
+          if (!ignore && (err.response?.status === 401 || err.response?.status === 403)) {
+            logout();
+          }
         }
       }
-      setIsLoading(false);
+      if (!ignore) setIsLoading(false);
     };
     verifyUser();
-  }, [token]);
+    return () => {
+      ignore = true;
+    };
+  }, [token, logout]);
 
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password });
     if (res.data?.success) {
       const { token: newToken, user: userData } = res.data;
+      skipNextVerifyRef.current = true;
       setToken(newToken);
       setUser(userData);
       localStorage.setItem('pharmacare_token', newToken);
@@ -47,6 +80,7 @@ export const AuthProvider = ({ children }) => {
     const res = await api.post('/auth/register', userData);
     if (res.data?.success) {
       const { token: newToken, user: newUser } = res.data;
+      skipNextVerifyRef.current = true;
       setToken(newToken);
       setUser(newUser);
       localStorage.setItem('pharmacare_token', newToken);
@@ -54,13 +88,6 @@ export const AuthProvider = ({ children }) => {
       return newUser;
     }
     throw new Error(res.data?.message || 'Registration failed');
-  };
-
-  const logout = () => {
-    setToken(null);
-    setUser(null);
-    localStorage.removeItem('pharmacare_token');
-    localStorage.removeItem('pharmacare_user');
   };
 
   // Quick 1-click login for assessment evaluators (Indian Credentials)

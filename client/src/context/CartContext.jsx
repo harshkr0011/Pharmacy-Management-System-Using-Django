@@ -2,35 +2,55 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const CartContext = createContext(null);
 
-export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState(() => {
+const isValidMedicineId = (id) => /^\d+$/.test(String(id ?? '').trim());
+
+const loadInitialCart = () => {
+  try {
     const saved = localStorage.getItem('pharmacare_cart');
-    return saved ? JSON.parse(saved) : [];
-  });
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+    // Drop stale non-numeric IDs (e.g., legacy MongoDB ObjectIds in localStorage)
+    return parsed.filter((item) => item && isValidMedicineId(item.medicineId));
+  } catch {
+    return [];
+  }
+};
+
+export const CartProvider = ({ children }) => {
+  const [cartItems, setCartItems] = useState(loadInitialCart);
 
   useEffect(() => {
     localStorage.setItem('pharmacare_cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
   const addToCart = (medicine, quantity = 1) => {
+    const rawId = medicine?._id ?? medicine?.id;
+    if (!isValidMedicineId(rawId)) return;
+    const medicineId = String(rawId).trim();
+
     setCartItems((prev) => {
-      const existing = prev.find((item) => item.medicineId === medicine._id);
+      const existing = prev.find((item) => String(item.medicineId) === medicineId);
+      const maxStock = typeof medicine.eligibleStock === 'number' ? medicine.eligibleStock : Infinity;
+      if (maxStock <= 0) return prev;
       if (existing) {
+        const cappedQty = Math.min(maxStock, existing.quantity + quantity);
         return prev.map((item) =>
-          item.medicineId === medicine._id
-            ? { ...item, quantity: item.quantity + quantity }
+          String(item.medicineId) === medicineId
+            ? { ...item, quantity: cappedQty, eligibleStock: medicine.eligibleStock ?? item.eligibleStock }
             : item
         );
       }
       return [
         ...prev,
         {
-          medicineId: medicine._id,
+          medicineId,
           medicine,
           name: medicine.name,
           price: medicine.price,
-          taxRate: medicine.taxRate || 5,
-          quantity,
+          taxRate: medicine.taxRate ?? 5,
+          eligibleStock: medicine.eligibleStock,
+          quantity: Math.min(maxStock, quantity),
           sku: medicine.sku,
         },
       ];
@@ -43,14 +63,21 @@ export const CartProvider = ({ children }) => {
       return;
     }
     setCartItems((prev) =>
-      prev.map((item) =>
-        item.medicineId === medicineId ? { ...item, quantity: newQuantity } : item
-      )
+      prev.map((item) => {
+        if (String(item.medicineId) !== String(medicineId)) return item;
+        const maxStock =
+          typeof item.eligibleStock === 'number'
+            ? item.eligibleStock
+            : typeof item.medicine?.eligibleStock === 'number'
+            ? item.medicine.eligibleStock
+            : Infinity;
+        return { ...item, quantity: Math.min(maxStock, newQuantity) };
+      })
     );
   };
 
   const removeFromCart = (medicineId) => {
-    setCartItems((prev) => prev.filter((item) => item.medicineId !== medicineId));
+    setCartItems((prev) => prev.filter((item) => String(item.medicineId) !== String(medicineId)));
   };
 
   const clearCart = () => {

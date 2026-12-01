@@ -24,7 +24,8 @@ class SupplierListCreateView(APIView):
         )
 
     def post(self, request):
-        name = (request.data.get("name") or "").strip()
+        raw_name = request.data.get("name")
+        name = raw_name.strip() if isinstance(raw_name, str) else ""
         if not name:
             return Response(
                 {"success": False, "message": "Supplier name is required."},

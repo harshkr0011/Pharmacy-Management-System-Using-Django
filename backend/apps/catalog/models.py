@@ -58,8 +58,10 @@ class Medicine(TimeStampedModel):
             self.active_ingredients = self.generic_name
         elif self.active_ingredients and not self.generic_name:
             self.generic_name = self.active_ingredients
-        if self.category and not self.category_name:
+        if self.category:
             self.category_name = self.category.name
+        elif not self.category_name:
+            self.category_name = "General"
         super().save(*args, **kwargs)
 
     def __str__(self):

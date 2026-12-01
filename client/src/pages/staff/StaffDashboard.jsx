@@ -73,7 +73,7 @@ const StaffDashboard = () => {
         />
         <StatCard
           title="Near-Expiry Batches"
-          value={(alerts?.summary?.criticalExpiryCount ?? 0) + (alerts?.summary?.expiredCount ?? 0)}
+          value={(alerts?.summary?.criticalCount ?? 0) + (alerts?.summary?.expiredCount ?? 0)}
           subtitle="Expiring within 30 days"
           icon={Clock}
           color="rose"

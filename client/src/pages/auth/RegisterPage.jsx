@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { Pill, Lock, Mail, User, Phone, ArrowRight } from 'lucide-react';
+import { Pill, Lock, Mail, User, Phone, ArrowRight, UserCheck } from 'lucide-react';
 
 const RegisterPage = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [phone, setPhone] = useState('');
+  const [role, setRole] = useState('customer');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const { register } = useAuth();
@@ -18,8 +19,9 @@ const RegisterPage = () => {
     setError('');
     setIsLoading(true);
     try {
-      await register({ name, email, password, phone, role: 'customer' });
-      navigate('/shop');
+      const newUser = await register({ name, email, password, phone, role });
+      if (newUser?.role === 'staff') navigate('/staff/dashboard');
+      else navigate('/shop');
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Registration failed');
     } finally {
@@ -39,7 +41,7 @@ const RegisterPage = () => {
           Create an Account
         </h2>
         <p className="mt-1 text-center text-sm text-slate-500 font-medium">
-          Register to browse medicines, order prescriptions, and download invoices
+          Register as a Customer or Pharmacy Staff member
         </p>
       </div>
 
@@ -52,6 +54,44 @@ const RegisterPage = () => {
           )}
 
           <form className="space-y-4" onSubmit={handleSubmit}>
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
+                Account Role
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRole('customer')}
+                  className={`p-2.5 rounded-xl border text-left transition-all ${
+                    role === 'customer'
+                      ? 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs'
+                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-bold">
+                    <User className="w-3.5 h-3.5 shrink-0" />
+                    <span>Customer</span>
+                  </div>
+                  <div className="text-[10px] opacity-75 mt-0.5">Shop &amp; download invoices</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setRole('staff')}
+                  className={`p-2.5 rounded-xl border text-left transition-all ${
+                    role === 'staff'
+                      ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-xs'
+                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 text-xs font-bold">
+                    <UserCheck className="w-3.5 h-3.5 shrink-0" />
+                    <span>Staff (Pharmacist)</span>
+                  </div>
+                  <div className="text-[10px] opacity-75 mt-0.5">POS billing &amp; stock alerts</div>
+                </button>
+              </div>
+            </div>
+
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Full Name

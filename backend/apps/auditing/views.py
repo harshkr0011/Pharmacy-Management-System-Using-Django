@@ -4,6 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsAdminUserRole, IsStaffOrAdmin
+from apps.common.utils import parse_int_id, parse_pagination
 from .models import AuditLog, StockMovement
 from .serializers import AuditLogSerializer, StockMovementSerializer
 
@@ -14,8 +15,7 @@ class StockMovementListView(APIView):
     def get(self, request):
         medicine_id = request.query_params.get("medicineId")
         movement_type = request.query_params.get("movementType")
-        page = max(1, int(request.query_params.get("page", 1)))
-        limit = max(1, min(100, int(request.query_params.get("limit", 50))))
+        page, limit = parse_pagination(request.query_params)
 
         qs = (
             StockMovement.objects.all()
@@ -24,7 +24,13 @@ class StockMovementListView(APIView):
         )
 
         if medicine_id:
-            qs = qs.filter(medicine_id=medicine_id)
+            parsed_medicine_id = parse_int_id(medicine_id)
+            if parsed_medicine_id is None:
+                return Response(
+                    {"success": False, "message": "Invalid medicineId filter."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            qs = qs.filter(medicine_id=parsed_medicine_id)
 
         if movement_type:
             qs = qs.filter(movement_type=movement_type)
@@ -53,8 +59,7 @@ class AuditLogListView(APIView):
     def get(self, request):
         action = request.query_params.get("action")
         resource_type = request.query_params.get("resourceType")
-        page = max(1, int(request.query_params.get("page", 1)))
-        limit = max(1, min(100, int(request.query_params.get("limit", 50))))
+        page, limit = parse_pagination(request.query_params)
 
         qs = AuditLog.objects.all().select_related("user").order_by("-created_at")
 

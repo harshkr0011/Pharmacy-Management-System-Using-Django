@@ -25,6 +25,13 @@ const CartPage = () => {
       return;
     }
 
+    const invalidItems = cartItems.filter((it) => !/^\d+$/.test(String(it.medicineId ?? '').trim()));
+    if (invalidItems.length > 0) {
+      invalidItems.forEach((it) => removeFromCart(it.medicineId));
+      setError('Removed outdated cart items with invalid IDs. Please re-add medicines from the catalog.');
+      return;
+    }
+
     setIsCheckingOut(true);
     setError('');
 
@@ -35,7 +42,7 @@ const CartPage = () => {
         '/sales',
         {
           items: cartItems.map((it) => ({
-            medicineId: it.medicineId,
+            medicineId: Number(it.medicineId),
             quantity: it.quantity,
             unitPrice: it.price,
           })),
@@ -57,7 +64,7 @@ const CartPage = () => {
         clearCart();
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Checkout failed. Please try again.');
+      setError(err.response?.data?.message || err.response?.data?.detail || 'Checkout failed. Please try again.');
     } finally {
       setIsCheckingOut(false);
     }
@@ -120,7 +127,11 @@ const CartPage = () => {
                     <span className="w-8 text-center text-xs font-bold text-slate-900">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.medicineId, item.quantity + 1)}
-                      className="p-1 bg-white rounded-lg text-slate-600 hover:bg-slate-50 shadow-xs"
+                      disabled={
+                        typeof (item.eligibleStock ?? item.medicine?.eligibleStock) === 'number' &&
+                        item.quantity >= (item.eligibleStock ?? item.medicine?.eligibleStock)
+                      }
+                      className="p-1 bg-white rounded-lg text-slate-600 hover:bg-slate-50 shadow-xs disabled:opacity-40 disabled:cursor-not-allowed"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -161,7 +172,7 @@ const CartPage = () => {
               <span className="font-semibold text-slate-900">₹{subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
-              <span>GST (5%):</span>
+              <span>GST / Tax:</span>
               <span className="font-semibold text-slate-900">₹{taxAmount.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">

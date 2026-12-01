@@ -7,6 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.accounts.permissions import IsAdminUserRole, IsStaffOrAdmin
+from apps.common.utils import parse_int_id, parse_pagination
 from .models import Category, Medicine
 from .serializers import CategorySerializer, MedicineSerializer
 
@@ -29,7 +30,8 @@ class CategoryListCreateView(APIView):
         )
 
     def post(self, request):
-        name = (request.data.get("name") or "").strip()
+        raw_name = request.data.get("name")
+        name = raw_name.strip() if isinstance(raw_name, str) else ""
         if not name:
             return Response(
                 {"success": False, "message": "Category name is required."},
@@ -42,7 +44,8 @@ class CategoryListCreateView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        description = (request.data.get("description") or "").strip()
+        raw_desc = request.data.get("description")
+        description = raw_desc.strip() if isinstance(raw_desc, str) else ""
         category = Category.objects.create(name=name, description=description)
 
         try:
@@ -119,8 +122,7 @@ class MedicineListView(APIView):
         search = (request.query_params.get("search") or "").strip()
         category_id = request.query_params.get("category")
         status_filter = request.query_params.get("status", "unarchived")
-        page = max(1, int(request.query_params.get("page", 1)))
-        limit = max(1, min(100, int(request.query_params.get("limit", 50))))
+        page, limit = parse_pagination(request.query_params)
 
         qs = Medicine.objects.all().select_related("category")
 
@@ -128,7 +130,11 @@ class MedicineListView(APIView):
             qs = qs.filter(status=status_filter)
 
         if category_id:
-            qs = qs.filter(Q(category_id=category_id) | Q(category__name=category_id))
+            parsed_category_id = parse_int_id(category_id)
+            if parsed_category_id is not None:
+                qs = qs.filter(Q(category_id=parsed_category_id) | Q(category__name=category_id))
+            else:
+                qs = qs.filter(category__name=category_id)
 
         if search:
             qs = qs.filter(
@@ -167,7 +173,7 @@ class MedicineListView(APIView):
             med.eligibleStock = b_info.get("eligible_stock") or 0
             med.batchCount = b_info.get("batch_count") or 0
             med.nearestExpiry = b_info.get("nearest_expiry")
-            med.isLowStock = med.eligibleStock <= (med.reorder_level or 10)
+            med.isLowStock = med.eligibleStock <= (med.reorder_level if med.reorder_level is not None else 10)
 
         total_pages = math.ceil(total / limit) if total > 0 else 1
 
@@ -184,7 +190,8 @@ class MedicineListView(APIView):
         )
 
     def post(self, request):
-        name = (request.data.get("name") or "").strip()
+        raw_name = request.data.get("name")
+        name = raw_name.strip() if isinstance(raw_name, str) else ""
         price = request.data.get("price")
 
         if not name:
@@ -260,7 +267,7 @@ class MedicineDetailView(APIView):
         medicine.eligibleStock = eligible_stock
         medicine.batchCount = batches.filter(quantity__gt=0, expiry_date__gt=now).count()
         medicine.nearestExpiry = batches.filter(quantity__gt=0, expiry_date__gt=now).values_list("expiry_date", flat=True).first()
-        medicine.isLowStock = eligible_stock <= (medicine.reorder_level or 10)
+        medicine.isLowStock = eligible_stock <= (medicine.reorder_level if medicine.reorder_level is not None else 10)
 
         data = MedicineSerializer(medicine).data
         data["batches"] = BatchSerializer(batches, many=True).data
@@ -275,28 +282,7 @@ class MedicineDetailView(APIView):
                 status=status.HTTP_404_NOT_FOUND,
             )
 
-        # Handle camelCase fields from frontend
-        data = request.data.copy()
-        if "genericName" in data:
-            data["generic_name"] = data["genericName"]
-        if "categoryName" in data:
-            data["category_name"] = data["categoryName"]
-        if "reorderLevel" in data:
-            data["reorder_level"] = data["reorderLevel"]
-        if "taxRate" in data:
-            data["tax_rate"] = data["taxRate"]
-        if "medicalUse" in data:
-            data["medical_use"] = data["medicalUse"]
-        if "activeIngredients" in data:
-            data["active_ingredients"] = data["activeIngredients"]
-        if "Status" in data:
-            data["status"] = data["Status"]
-        if "isActive" in data:
-            data["is_active"] = data["isActive"]
-        if "categoryId" in data:
-            data["category_id"] = data["categoryId"]
-
-        serializer = MedicineSerializer(medicine, data=data, partial=True)
+        serializer = MedicineSerializer(medicine, data=request.data, partial=True)
         if not serializer.is_valid():
             err_msg = "; ".join([f"{k}: {v[0]}" for k, v in serializer.errors.items()])
             return Response({"success": False, "message": err_msg}, status=status.HTTP_400_BAD_REQUEST)

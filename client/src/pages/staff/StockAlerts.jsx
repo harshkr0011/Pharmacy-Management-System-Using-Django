@@ -51,7 +51,7 @@ const StockAlerts = () => {
               activeTab === 'expiry' ? 'bg-white text-brand-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Expiry Alerts ({summary.expiredCount + summary.criticalExpiryCount + summary.warningExpiryCount})
+            Expiry Alerts ({(summary.expiredCount ?? 0) + (summary.criticalCount ?? 0) + (summary.warningCount ?? 0)})
           </button>
           <button
             onClick={() => setActiveTab('low_stock')}
@@ -59,7 +59,7 @@ const StockAlerts = () => {
               activeTab === 'low_stock' ? 'bg-white text-brand-700 shadow-sm font-bold' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Low Stock Alerts ({summary.lowStockCount})
+            Low &amp; Out of Stock ({(summary.lowStockCount ?? 0) + (summary.outOfStockCount ?? 0)})
           </button>
         </div>
       </div>
@@ -184,43 +184,91 @@ const StockAlerts = () => {
       )}
 
       {activeTab === 'low_stock' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-slate-100 flex items-center justify-between">
-            <span className="font-bold text-slate-900 text-sm">Medicines Below Reorder Threshold</span>
-            <Badge variant="warning">{stock.lowStock?.length || 0} flagged</Badge>
-          </div>
-          <div className="p-4 overflow-x-auto">
-            <table className="min-w-[600px] w-full text-xs text-left">
-              <thead className="text-slate-500 font-bold uppercase">
-                <tr>
-                  <th className="py-2.5 px-3">Medicine Name</th>
-                  <th className="py-2.5 px-3">Category</th>
-                  <th className="py-2.5 px-3">Current Stock</th>
-                  <th className="py-2.5 px-3">Reorder Threshold</th>
-                  <th className="py-2.5 px-3">Deficit to Reorder</th>
-                  <th className="py-2.5 px-3 text-right">Action Needed</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {stock.lowStock?.map((m) => (
-                  <tr key={m._id}>
-                    <td className="py-2.5 px-3 font-bold text-slate-900">
-                      <div>{m.name}</div>
-                      <div className="text-[10px] text-slate-400 font-mono">{m.sku}</div>
-                    </td>
-                    <td className="py-2.5 px-3 text-slate-600">{m.category}</td>
-                    <td className="py-2.5 px-3 font-bold text-amber-600 text-sm">{m.currentStock} units</td>
-                    <td className="py-2.5 px-3 text-slate-600 font-semibold">{m.reorderLevel} units</td>
-                    <td className="py-2.5 px-3 font-mono font-bold text-rose-600">-{m.deficit} units</td>
-                    <td className="py-2.5 px-3 text-right">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
-                        Create Purchase Order
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <div className="space-y-6">
+          {stock.outOfStock?.length > 0 && (
+            <div className="bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden">
+              <div className="bg-rose-50 p-4 border-b border-rose-100 flex items-center justify-between">
+                <span className="font-bold text-rose-900 text-sm">Out of Stock Medicines (0 Available)</span>
+                <Badge variant="danger">{stock.outOfStock.length} out of stock</Badge>
+              </div>
+              <div className="p-4 overflow-x-auto">
+                <table className="min-w-[600px] w-full text-xs text-left">
+                  <thead className="text-slate-500 font-bold uppercase">
+                    <tr>
+                      <th className="py-2.5 px-3">Medicine Name</th>
+                      <th className="py-2.5 px-3">Category</th>
+                      <th className="py-2.5 px-3">Current Stock</th>
+                      <th className="py-2.5 px-3">Reorder Threshold</th>
+                      <th className="py-2.5 px-3">Deficit to Reorder</th>
+                      <th className="py-2.5 px-3 text-right">Action Needed</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {stock.outOfStock.map((m) => (
+                      <tr key={m._id}>
+                        <td className="py-2.5 px-3 font-bold text-slate-900">
+                          <div>{m.name}</div>
+                          <div className="text-[10px] text-slate-400 font-mono">{m.sku}</div>
+                        </td>
+                        <td className="py-2.5 px-3 text-slate-600">{m.category}</td>
+                        <td className="py-2.5 px-3 font-bold text-rose-600 text-sm">0 units</td>
+                        <td className="py-2.5 px-3 text-slate-600 font-semibold">{m.reorderLevel} units</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-rose-600">-{m.deficit} units</td>
+                        <td className="py-2.5 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200">
+                            Urgent Purchase Order
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+              <span className="font-bold text-slate-900 text-sm">Medicines Below Reorder Threshold</span>
+              <Badge variant="warning">{stock.lowStock?.length || 0} flagged</Badge>
+            </div>
+            <div className="p-4 overflow-x-auto">
+              {stock.lowStock?.length > 0 ? (
+                <table className="min-w-[600px] w-full text-xs text-left">
+                  <thead className="text-slate-500 font-bold uppercase">
+                    <tr>
+                      <th className="py-2.5 px-3">Medicine Name</th>
+                      <th className="py-2.5 px-3">Category</th>
+                      <th className="py-2.5 px-3">Current Stock</th>
+                      <th className="py-2.5 px-3">Reorder Threshold</th>
+                      <th className="py-2.5 px-3">Deficit to Reorder</th>
+                      <th className="py-2.5 px-3 text-right">Action Needed</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {stock.lowStock.map((m) => (
+                      <tr key={m._id}>
+                        <td className="py-2.5 px-3 font-bold text-slate-900">
+                          <div>{m.name}</div>
+                          <div className="text-[10px] text-slate-400 font-mono">{m.sku}</div>
+                        </td>
+                        <td className="py-2.5 px-3 text-slate-600">{m.category}</td>
+                        <td className="py-2.5 px-3 font-bold text-amber-600 text-sm">{m.currentStock} units</td>
+                        <td className="py-2.5 px-3 text-slate-600 font-semibold">{m.reorderLevel} units</td>
+                        <td className="py-2.5 px-3 font-mono font-bold text-rose-600">-{m.deficit} units</td>
+                        <td className="py-2.5 px-3 text-right">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                            Create Purchase Order
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <div className="text-center py-4 text-xs text-slate-400">No medicines below reorder threshold.</div>
+              )}
+            </div>
           </div>
         </div>
       )}

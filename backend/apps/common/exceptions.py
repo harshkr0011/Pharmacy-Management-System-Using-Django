@@ -1,4 +1,5 @@
 import logging
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework.views import exception_handler
 from rest_framework.response import Response
 from rest_framework import status
@@ -67,11 +68,20 @@ def custom_exception_handler(exc, context):
             status=status.HTTP_404_NOT_FOUND,
         )
 
+    if isinstance(exc, DjangoValidationError):
+        msg = "; ".join(exc.messages) if hasattr(exc, "messages") else str(exc)
+        return Response(
+            {"success": False, "message": msg or "Validation error."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
     # Unhandled server exception
     logger.exception("Unhandled server error: %s", exc)
     msg = str(exc)
     code = 500
-    if any(k in msg.lower() for k in ["insufficient", "cannot become negative", "mandatory", "required"]):
+    if isinstance(exc, ValueError) and "expected a number" in msg.lower():
+        code = 400
+    elif any(k in msg.lower() for k in ["insufficient", "cannot become negative", "mandatory", "required"]):
         code = 400
     return Response(
         {"success": False, "message": msg or "Internal server error."},

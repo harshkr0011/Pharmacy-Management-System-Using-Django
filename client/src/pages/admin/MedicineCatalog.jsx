@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import Modal from '../../components/common/Modal';
 import Badge from '../../components/common/Badge';
 import { Plus, Search, Edit2, Archive } from 'lucide-react';
 
 const MedicineCatalog = () => {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
   const [medicines, setMedicines] = useState([]);
   const [categories, setCategories] = useState([]);
   const [search, setSearch] = useState('');
@@ -13,6 +16,7 @@ const MedicineCatalog = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingMedicine, setEditingMedicine] = useState(null);
   const [feedbackMsg, setFeedbackMsg] = useState({ type: '', text: '' });
+  const [modalError, setModalError] = useState('');
 
   // Form state
   const [formData, setFormData] = useState({
@@ -33,7 +37,7 @@ const MedicineCatalog = () => {
     try {
       setIsLoading(true);
       const [medRes, catRes] = await Promise.all([
-        api.get(`/medicines?search=${encodeURIComponent(search)}&category=${selectedCategory}`),
+        api.get(`/medicines?search=${encodeURIComponent(search)}&category=${selectedCategory}&limit=100`),
         api.get('/categories'),
       ]);
       if (medRes.data?.success) setMedicines(medRes.data.medicines);
@@ -46,11 +50,15 @@ const MedicineCatalog = () => {
   };
 
   useEffect(() => {
-    loadData();
+    const timer = setTimeout(() => {
+      loadData();
+    }, 150);
+    return () => clearTimeout(timer);
   }, [search, selectedCategory]);
 
   const handleOpenAdd = () => {
     setEditingMedicine(null);
+    setModalError('');
     setFormData({
       name: '',
       genericName: '',
@@ -69,17 +77,18 @@ const MedicineCatalog = () => {
 
   const handleOpenEdit = (med) => {
     setEditingMedicine(med);
+    setModalError('');
     setFormData({
       name: med.name,
       genericName: med.genericName || '',
       manufacturer: med.manufacturer || '',
-      category: med.category?._id || med.category || '',
+      category: med.category?._id || '',
       sku: med.sku || '',
       barcode: med.barcode || '',
       description: med.description || '',
-      reorderLevel: med.reorderLevel || 10,
-      taxRate: med.taxRate || 5,
-      price: med.price || 0,
+      reorderLevel: med.reorderLevel ?? 10,
+      taxRate: med.taxRate ?? 5,
+      price: med.price ?? 0,
       MedicalUse: med.MedicalUse || '',
     });
     setIsModalOpen(true);
@@ -87,21 +96,25 @@ const MedicineCatalog = () => {
 
   const handleSave = async (e) => {
     e.preventDefault();
+    setModalError('');
+    const payload = {
+      ...formData,
+      categoryId: formData.category ? Number(formData.category) : null,
+    };
+    delete payload.category;
+
     try {
       if (editingMedicine) {
-        await api.put(`/medicines/${editingMedicine._id}`, formData);
+        await api.put(`/medicines/${editingMedicine._id}`, payload);
         setFeedbackMsg({ type: 'success', text: 'Medicine updated successfully!' });
       } else {
-        await api.post('/medicines', formData);
+        await api.post('/medicines', payload);
         setFeedbackMsg({ type: 'success', text: 'Medicine added successfully!' });
       }
       setIsModalOpen(false);
       loadData();
     } catch (err) {
-      setFeedbackMsg({
-        type: 'error',
-        text: err.response?.data?.message || err.message || 'Operation failed',
-      });
+      setModalError(err.response?.data?.message || err.message || 'Operation failed');
     }
   };
 
@@ -126,13 +139,15 @@ const MedicineCatalog = () => {
             Manage pharmaceutical master catalog, pricing, SKUs, and reorder levels
           </p>
         </div>
-        <button
-          onClick={handleOpenAdd}
-          className="w-full sm:w-auto flex items-center justify-center space-x-1.5 px-4 py-2.5 bg-brand-600 text-white rounded-xl text-xs font-bold hover:bg-brand-700 transition-colors shadow-sm btn-tactile"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add New Medicine</span>
-        </button>
+        {isAdmin && (
+          <button
+            onClick={handleOpenAdd}
+            className="w-full sm:w-auto flex items-center justify-center space-x-1.5 px-4 py-2.5 bg-brand-600 text-white rounded-xl text-xs font-bold hover:bg-brand-700 transition-colors shadow-sm btn-tactile"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add New Medicine</span>
+          </button>
+        )}
       </div>
 
       {feedbackMsg.text && (
@@ -219,7 +234,7 @@ const MedicineCatalog = () => {
                   </td>
                   <td className="py-3 px-4 font-bold text-slate-900">
                     ₹{med.price?.toFixed(2)}
-                    <span className="text-[10px] text-slate-400 block font-normal">+{med.taxRate || 5}% GST</span>
+                    <span className="text-[10px] text-slate-400 block font-normal">+{med.taxRate ?? 5}% GST</span>
                   </td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-1.5">
@@ -242,13 +257,15 @@ const MedicineCatalog = () => {
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
-                      <button
-                        onClick={() => handleArchive(med._id, med.name)}
-                        className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
-                        title="Archive Medicine"
-                      >
-                        <Archive className="w-4 h-4" />
-                      </button>
+                      {isAdmin && (
+                        <button
+                          onClick={() => handleArchive(med._id, med.name)}
+                          className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                          title="Archive Medicine"
+                        >
+                          <Archive className="w-4 h-4" />
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>
@@ -266,6 +283,11 @@ const MedicineCatalog = () => {
         maxWidth="max-w-2xl"
       >
         <form onSubmit={handleSave} className="space-y-4 text-xs">
+          {modalError && (
+            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
+              {modalError}
+            </div>
+          )}
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1">

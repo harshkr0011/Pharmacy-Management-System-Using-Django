@@ -10,6 +10,7 @@ const CategoryManagement = () => {
   const [editingCategory, setEditingCategory] = useState(null);
   const [formData, setFormData] = useState({ name: '', description: '' });
   const [feedback, setFeedback] = useState({ type: '', text: '' });
+  const [modalError, setModalError] = useState('');
 
   const loadCategories = async () => {
     try {
@@ -29,18 +30,21 @@ const CategoryManagement = () => {
 
   const handleOpenAdd = () => {
     setEditingCategory(null);
+    setModalError('');
     setFormData({ name: '', description: '' });
     setIsModalOpen(true);
   };
 
   const handleOpenEdit = (c) => {
     setEditingCategory(c);
+    setModalError('');
     setFormData({ name: c.name, description: c.description || '' });
     setIsModalOpen(true);
   };
 
   const handleSave = async (e) => {
     e.preventDefault();
+    setModalError('');
     try {
       if (editingCategory) {
         await api.put(`/categories/${editingCategory._id}`, formData);
@@ -52,7 +56,7 @@ const CategoryManagement = () => {
       setIsModalOpen(false);
       loadCategories();
     } catch (err) {
-      setFeedback({ type: 'error', text: err.response?.data?.message || 'Operation failed' });
+      setModalError(err.response?.data?.message || 'Operation failed');
     }
   };
 
@@ -126,6 +130,11 @@ const CategoryManagement = () => {
         maxWidth="max-w-md"
       >
         <form onSubmit={handleSave} className="space-y-4 text-xs">
+          {modalError && (
+            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
+              {modalError}
+            </div>
+          )}
           <div>
             <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1">
               Category Name *

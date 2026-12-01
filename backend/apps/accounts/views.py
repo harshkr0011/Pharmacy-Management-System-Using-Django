@@ -39,12 +39,14 @@ class AuthRegisterView(APIView):
             )
 
         user_role = "customer"
-        if role in ("admin", "staff"):
+        if role == "staff":
+            user_role = "staff"
+        elif role == "admin":
             # Bootstrap first admin, or created by an authenticated admin
             if User.objects.count() == 0:
-                user_role = role
+                user_role = "admin"
             elif getattr(request, "user", None) and request.user.is_authenticated and request.user.role == "admin":
-                user_role = role
+                user_role = "admin"
 
         user = User.objects.create_user(
             email=email,
@@ -86,10 +88,11 @@ class AuthLoginView(APIView):
     permission_classes = [AllowAny]
 
     def post(self, request):
-        email = (request.data.get("email") or "").strip().lower()
+        raw_email = request.data.get("email")
+        email = raw_email.strip().lower() if isinstance(raw_email, str) else ""
         password = request.data.get("password")
 
-        if not email or not password:
+        if not email or not isinstance(password, str) or not password:
             return Response(
                 {"success": False, "message": "Email and password are required."},
                 status=status.HTTP_400_BAD_REQUEST,

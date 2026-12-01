@@ -2,7 +2,7 @@ from datetime import timedelta
 from django.db.models import Sum
 from django.utils import timezone
 from apps.common.exceptions import DomainError
-from apps.common.utils import oid
+from apps.common.utils import oid, parse_int_id
 from apps.catalog.models import Medicine
 from .models import Batch
 
@@ -67,7 +67,7 @@ def get_inventory_alerts():
     for med in Medicine.objects.filter(is_active=True, status="unarchived").select_related("category"):
         info = stock_map.get(med.pk, {"totalAvailableStock": 0, "batchCount": 0})
         current = info["totalAvailableStock"]
-        threshold = med.reorder_level or 10
+        threshold = med.reorder_level if med.reorder_level is not None else 10
         payload = {
             "_id": oid(med),
             "name": med.name,
@@ -84,6 +84,8 @@ def get_inventory_alerts():
         elif current <= threshold:
             low_stock.append(payload)
 
+    total_action_required = len(expired) + len(critical) + len(low_stock) + len(out_of_stock)
+
     return {
         "expiryAlerts": {
             "expired": [serialize_batch(b) for b in expired],
@@ -97,26 +99,55 @@ def get_inventory_alerts():
         },
         "summary": {
             "criticalCount": len(critical),
+            "criticalExpiryCount": len(critical),
             "warningCount": len(warning),
+            "warningExpiryCount": len(warning),
+            "upcomingCount": len(upcoming),
             "expiredCount": len(expired),
             "lowStockCount": len(low_stock),
             "outOfStockCount": len(out_of_stock),
+            "totalActionRequired": total_action_required,
         },
     }
 
 
-def allocate_stock_fefo(items):
+def allocate_stock_fefo(items, *, allow_price_override=True):
     now = timezone.now()
     allocated_items = []
+    batch_cache = {}
 
     for item in items:
-        medicine_id = item.get("medicineId") or item.get("medicine")
-        requested_qty = int(item.get("quantity") or 0)
+        if not isinstance(item, dict):
+            raise DomainError("Each sale item must be an object.", 400)
+
+        raw_medicine_id = item.get("medicineId") or item.get("medicine")
+        medicine_id = parse_int_id(raw_medicine_id)
+        if medicine_id is None:
+            raise DomainError(
+                f"Invalid medicine ID '{raw_medicine_id}'. Please clear your cart and re-add the items.",
+                400,
+            )
+
+        try:
+            requested_qty = int(item.get("quantity") or 0)
+        except (TypeError, ValueError):
+            raise DomainError("Requested quantity must be a valid integer.", 400)
+
         unit_price = item.get("unitPrice")
         tax_rate = item.get("taxRate", 5)
 
         if requested_qty <= 0:
             raise DomainError(f"Invalid requested quantity {requested_qty} for medicine.", 400)
+
+        if allow_price_override and unit_price is not None:
+            try:
+                parsed_unit_price = float(unit_price)
+            except (TypeError, ValueError):
+                raise DomainError("Invalid unit price.", 400)
+            if parsed_unit_price < 0:
+                raise DomainError("Unit price cannot be negative.", 400)
+        else:
+            parsed_unit_price = None
 
         medicine = Medicine.objects.filter(pk=medicine_id).first()
         if not medicine:
@@ -125,10 +156,17 @@ def allocate_stock_fefo(items):
         if not medicine.is_active or medicine.status == "archived":
             raise DomainError(f"Medicine '{medicine.name}' is inactive or archived.", 400)
 
-        # Query eligible non-expired batches sorted by earliest expiry date first (FEFO)
-        eligible_batches = list(
-            Batch.objects.filter(medicine=medicine, quantity__gt=0, expiry_date__gt=now).order_by("expiry_date")
+        # Query eligible non-expired batches sorted by earliest expiry date first (FEFO) with row lock
+        db_batches = list(
+            Batch.objects.select_for_update()
+            .filter(medicine=medicine, quantity__gt=0, expiry_date__gt=now)
+            .order_by("expiry_date")
         )
+        eligible_batches = []
+        for db_batch in db_batches:
+            cached = batch_cache.setdefault(db_batch.pk, db_batch)
+            if cached.quantity > 0:
+                eligible_batches.append(cached)
 
         total_available = sum(b.quantity for b in eligible_batches)
 
@@ -148,6 +186,7 @@ def allocate_stock_fefo(items):
         remaining = requested_qty
         batch_allocations = []
         touched_batches = []
+        final_unit_price = float(parsed_unit_price if parsed_unit_price is not None else medicine.price)
 
         for batch in eligible_batches:
             if remaining <= 0:
@@ -173,7 +212,7 @@ def allocate_stock_fefo(items):
                     "quantity": take_qty,
                     "expiryDate": batch.expiry_date,
                     "purchasePrice": batch.purchase_price,
-                    "sellingPrice": batch.selling_price or (unit_price if unit_price is not None else medicine.price),
+                    "sellingPrice": batch.selling_price or final_unit_price,
                 }
             )
 
@@ -187,8 +226,10 @@ def allocate_stock_fefo(items):
 
             remaining -= take_qty
 
-        final_unit_price = float(unit_price if unit_price is not None else medicine.price)
-        final_tax_rate = float(medicine.tax_rate if medicine.tax_rate is not None else tax_rate)
+        try:
+            final_tax_rate = float(medicine.tax_rate if medicine.tax_rate is not None else tax_rate)
+        except (TypeError, ValueError):
+            final_tax_rate = 5.0
         item_subtotal = requested_qty * final_unit_price
 
         allocated_items.append(

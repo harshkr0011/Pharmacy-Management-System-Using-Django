@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import api from '../../services/api';
 import { useCart } from '../../context/CartContext';
 import { Search, ShoppingCart, CheckCircle2, Sparkles } from 'lucide-react';
@@ -10,31 +10,46 @@ const CustomerShop = () => {
   const [selectedCat, setSelectedCat] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [addedNotice, setAddedNotice] = useState('');
+  const noticeTimerRef = useRef(null);
   const { addToCart } = useCart();
 
   useEffect(() => {
-    const fetchCatalog = async () => {
+    let ignore = false;
+    const timer = setTimeout(async () => {
       try {
         setIsLoading(true);
         const [medRes, catRes] = await Promise.all([
-          api.get(`/medicines?search=${encodeURIComponent(search)}&category=${selectedCat}`),
+          api.get(`/medicines?search=${encodeURIComponent(search)}&category=${selectedCat}&limit=100`),
           api.get('/categories'),
         ]);
-        if (medRes.data?.success) setMedicines(medRes.data.medicines);
-        if (catRes.data?.success) setCategories(catRes.data.categories);
+        if (!ignore) {
+          if (medRes.data?.success) setMedicines(medRes.data.medicines);
+          if (catRes.data?.success) setCategories(catRes.data.categories);
+        }
       } catch (err) {
-        console.error(err);
+        if (!ignore) console.error(err);
       } finally {
-        setIsLoading(false);
+        if (!ignore) setIsLoading(false);
       }
+    }, 150);
+
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
     };
-    fetchCatalog();
   }, [search, selectedCat]);
+
+  useEffect(() => {
+    return () => {
+      if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    };
+  }, []);
 
   const handleAdd = (med) => {
     addToCart(med, 1);
     setAddedNotice(`Added '${med.name}' to cart!`);
-    setTimeout(() => setAddedNotice(''), 2500);
+    if (noticeTimerRef.current) clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = setTimeout(() => setAddedNotice(''), 2500);
   };
 
   return (

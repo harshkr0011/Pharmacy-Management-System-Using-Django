@@ -10,6 +10,7 @@ const ReturnsManagement = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', text: '' });
+  const [modalError, setModalError] = useState('');
 
   // Return form state
   const [selectedSaleId, setSelectedSaleId] = useState('');
@@ -38,10 +39,13 @@ const ReturnsManagement = () => {
   }, []);
 
   const handleOpenModal = () => {
+    setModalError('');
     setSelectedSaleId(sales[0]?._id || '');
     setOverallReason('');
     if (sales[0]) {
       handleSelectSale(sales[0]._id);
+    } else {
+      setReturnItems([]);
     }
     setIsModalOpen(true);
   };
@@ -51,34 +55,64 @@ const ReturnsManagement = () => {
     const s = sales.find((item) => item._id === saleId);
     setSelectedSale(s);
     if (s && s.items) {
-      const itemsPrepared = s.items.map((it) => ({
-        medicineId: it.medicine?._id || it.medicine,
-        medicineName: it.medicineName,
-        batchId: it.batchAllocations?.[0]?.batch || null,
-        batchNumber: it.batchAllocations?.[0]?.batchNumber || 'N/A',
-        maxQuantity: it.quantity,
-        quantity: 1,
-        unitRefund: it.unitPrice,
-        reason: 'Customer requested return within valid return period',
-        condition: 'sellable',
-        restock: true,
-        selected: true,
-      }));
+      const itemsPrepared = [];
+      for (const it of s.items) {
+        const medId = it.medicine?._id || it.medicineId || it.medicine;
+        if (it.batchAllocations && it.batchAllocations.length > 0) {
+          for (const alloc of it.batchAllocations) {
+            itemsPrepared.push({
+              medicineId: medId,
+              medicineName: it.medicineName,
+              batchId: alloc.batch || null,
+              batchNumber: alloc.batchNumber || 'N/A',
+              maxQuantity: alloc.quantity,
+              quantity: 1,
+              unitRefund: it.unitPrice,
+              reason: 'Customer requested return within valid return period',
+              condition: 'sellable',
+              restock: true,
+              selected: true,
+            });
+          }
+        } else {
+          itemsPrepared.push({
+            medicineId: medId,
+            medicineName: it.medicineName,
+            batchId: null,
+            batchNumber: 'N/A',
+            maxQuantity: it.quantity,
+            quantity: 1,
+            unitRefund: it.unitPrice,
+            reason: 'Customer requested return within valid return period',
+            condition: 'sellable',
+            restock: true,
+            selected: true,
+          });
+        }
+      }
       setReturnItems(itemsPrepared);
+    } else {
+      setReturnItems([]);
     }
   };
 
   const handleProcessReturn = async (e) => {
     e.preventDefault();
+    setModalError('');
 
     if (!overallReason || overallReason.trim() === '') {
-      setFeedback({ type: 'error', text: 'An overall return reason is strictly mandatory.' });
+      setModalError('An overall return reason is strictly mandatory.');
       return;
     }
 
     const activeReturns = returnItems.filter((it) => it.selected && it.quantity > 0);
     if (activeReturns.length === 0) {
-      setFeedback({ type: 'error', text: 'Select at least one item to return.' });
+      setModalError('Select at least one item to return.');
+      return;
+    }
+
+    if (activeReturns.some((it) => !it.batchId)) {
+      setModalError('Selected item is missing batch allocation information and cannot be returned.');
       return;
     }
 
@@ -101,7 +135,7 @@ const ReturnsManagement = () => {
       setIsModalOpen(false);
       loadData();
     } catch (err) {
-      setFeedback({ type: 'error', text: err.response?.data?.message || 'Failed to process return.' });
+      setModalError(err.response?.data?.message || 'Failed to process return.');
     }
   };
 
@@ -181,12 +215,20 @@ const ReturnsManagement = () => {
                   </td>
                 </tr>
               ))}
-              {returns.length === 0 && (
+              {isLoading ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-slate-400">
-                    No return records found. Click 'Process Return' to create one.
+                    Loading return records...
                   </td>
                 </tr>
+              ) : (
+                returns.length === 0 && (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-slate-400">
+                      No return records found. Click 'Process Return' to create one.
+                    </td>
+                  </tr>
+                )
               )}
             </tbody>
           </table>
@@ -201,6 +243,11 @@ const ReturnsManagement = () => {
         maxWidth="max-w-2xl"
       >
         <form onSubmit={handleProcessReturn} className="space-y-4 text-xs">
+          {modalError && (
+            <div className="p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl font-medium">
+              {modalError}
+            </div>
+          )}
           <div>
             <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1">
               Select Invoice *
@@ -238,10 +285,22 @@ const ReturnsManagement = () => {
               Returned Items & Inspection Status
             </span>
             {returnItems.map((it, idx) => (
-              <div key={idx} className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+              <div key={idx} className={`p-3 border rounded-xl space-y-2 ${it.selected ? 'bg-slate-50 border-slate-200' : 'bg-slate-50/40 border-slate-100 opacity-60'}`}>
                 <div className="flex justify-between items-center font-bold text-slate-900">
-                  <span>{it.medicineName}</span>
-                  <span className="text-slate-500 font-mono">Batch: {it.batchNumber}</span>
+                  <label className="inline-flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={it.selected}
+                      onChange={(e) => {
+                        const copy = [...returnItems];
+                        copy[idx].selected = e.target.checked;
+                        setReturnItems(copy);
+                      }}
+                      className="rounded text-brand-600 focus:ring-brand-500"
+                    />
+                    <span>{it.medicineName}</span>
+                  </label>
+                  <span className="text-slate-500 font-mono">Batch: {it.batchNumber} (Max: {it.maxQuantity})</span>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div>
@@ -250,10 +309,12 @@ const ReturnsManagement = () => {
                       type="number"
                       min={1}
                       max={it.maxQuantity}
+                      disabled={!it.selected}
                       value={it.quantity}
                       onChange={(e) => {
                         const copy = [...returnItems];
-                        copy[idx].quantity = parseInt(e.target.value) || 1;
+                        const val = parseInt(e.target.value, 10) || 1;
+                        copy[idx].quantity = Math.max(1, Math.min(it.maxQuantity, val));
                         setReturnItems(copy);
                       }}
                       className="w-full p-1.5 bg-white border border-slate-200 rounded text-xs"

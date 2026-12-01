@@ -26,6 +26,6 @@ class UserSerializer(serializers.ModelSerializer):
 class RegisterSerializer(serializers.Serializer):
     name = serializers.CharField(required=True)
     email = serializers.EmailField(required=True)
-    password = serializers.CharField(required=True, write_only=True)
-    role = serializers.CharField(default="customer")
+    password = serializers.CharField(required=True, write_only=True, min_length=6)
+    role = serializers.ChoiceField(choices=("customer", "staff", "admin"), default="customer")
     phone = serializers.CharField(required=False, allow_blank=True, default="")
