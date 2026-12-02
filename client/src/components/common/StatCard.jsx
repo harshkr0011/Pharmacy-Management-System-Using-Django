@@ -12,21 +12,27 @@ const StatCard = ({ title, value, subtitle, icon: Icon, color = 'brand', trend }
   };
 
   return (
-    <div className="bg-white p-4 sm:p-5 3xl:p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 flex-1">
-          <p className="text-[11px] sm:text-xs font-bold tracking-wider text-slate-500 uppercase mb-1 truncate">{title}</p>
-          <h3 className="text-xl sm:text-2xl 3xl:text-3xl font-extrabold text-slate-900 tracking-tight truncate">{value}</h3>
-          {subtitle && <p className="text-[11px] sm:text-xs text-slate-500 mt-1 line-clamp-1">{subtitle}</p>}
+    <div className="bg-white p-4 sm:p-5 3xl:p-6 rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between min-w-0">
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <p className="text-[11px] sm:text-xs font-bold tracking-wider text-slate-500 uppercase leading-snug break-words">
+            {title}
+          </p>
+          {Icon && (
+            <div className={`p-2 sm:p-2.5 rounded-xl border shrink-0 shadow-xs ${colorMap[color] || colorMap.brand}`}>
+              <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
+            </div>
+          )}
         </div>
-        {Icon && (
-          <div className={`p-2.5 sm:p-3 rounded-xl border shrink-0 shadow-xs ${colorMap[color] || colorMap.brand}`}>
-            <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-          </div>
+        <h3 className="text-xl sm:text-2xl 3xl:text-3xl font-extrabold text-slate-900 tracking-tight tabular-nums break-words mt-2">
+          {value}
+        </h3>
+        {subtitle && (
+          <p className="text-[11px] sm:text-xs text-slate-500 mt-1 leading-snug break-words">{subtitle}</p>
         )}
       </div>
       {trend && (
-        <div className="mt-3 pt-3 border-t border-slate-100 flex items-center text-[11px] sm:text-xs">
+        <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center text-[11px] sm:text-xs">
           <span className="font-bold text-emerald-600 mr-1.5">{trend}</span>
           <span className="text-slate-500">vs last period</span>
         </div>

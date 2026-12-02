@@ -294,7 +294,7 @@ const PointOfSale = () => {
             </div>
 
             {/* Customer info */}
-            <div className="grid grid-cols-2 gap-2 mb-4 bg-slate-50 p-2.5 rounded-xl text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4 bg-slate-50 p-2.5 rounded-xl text-xs">
               <div>
                 <label className="block text-[10px] text-slate-500 font-semibold mb-0.5">Customer Name</label>
                 <input
@@ -321,8 +321,8 @@ const PointOfSale = () => {
             <div className="space-y-2 max-h-56 overflow-y-auto pr-1 mb-4">
               {cart.map((item) => (
                 <div key={item.medicineId} className="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs flex items-center justify-between">
-                  <div className="flex-1 mr-2">
-                    <div className="font-bold text-slate-900 line-clamp-1">{item.name}</div>
+                  <div className="flex-1 mr-2 min-w-0">
+                    <div className="font-bold text-slate-900 break-words">{item.name}</div>
                     <div className="text-[10px] text-slate-400 font-mono">
                       ₹{item.price?.toFixed(2)} x {item.quantity} = ₹{(item.price * item.quantity).toFixed(2)}
                     </div>
@@ -362,7 +362,7 @@ const PointOfSale = () => {
               <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">
                 Payment Method
               </label>
-              <div className="grid grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {[
                   { id: 'cash', label: 'Cash', icon: IndianRupee },
                   { id: 'upi', label: 'UPI / QR', icon: Smartphone },

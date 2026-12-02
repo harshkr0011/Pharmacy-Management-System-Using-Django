@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
+import AiChatbot from '../common/AiChatbot';
 
 const AppLayout = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -15,6 +16,7 @@ const AppLayout = () => {
           <Outlet />
         </main>
       </div>
+      <AiChatbot />
     </div>
   );
 };

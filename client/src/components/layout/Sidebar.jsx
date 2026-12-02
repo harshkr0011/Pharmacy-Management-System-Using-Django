@@ -17,6 +17,8 @@ import {
   BellRing,
   ShoppingBasket,
   ClipboardList,
+  CalendarDays,
+  Bot,
   X,
   Sparkles,
 } from 'lucide-react';
@@ -37,6 +39,7 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'Reports & Analytics', path: '/admin/reports', icon: BarChart3 },
     { name: 'Audit Logs', path: '/admin/audit-logs', icon: FileClock },
     { name: 'Staff & Users', path: '/admin/users', icon: Users },
+    { name: 'Calendar & Reminders', path: '/calendar', icon: CalendarDays },
   ];
 
   const staffLinks = [
@@ -45,12 +48,14 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'Inventory Lookup', path: '/staff/inventory', icon: Boxes },
     { name: 'Alerts & Expiry', path: '/staff/alerts', icon: BellRing },
     { name: 'Sales History', path: '/admin/sales', icon: Receipt },
+    { name: 'Calendar & Reminders', path: '/calendar', icon: CalendarDays },
   ];
 
   const customerLinks = [
     { name: 'Browse Medicines', path: '/shop', icon: ShoppingBasket },
     { name: 'My Cart', path: '/cart', icon: ShoppingBag },
     { name: 'Order History', path: '/my-orders', icon: ClipboardList },
+    { name: 'Calendar & Refills', path: '/calendar', icon: CalendarDays },
   ];
 
   const currentLinks =
@@ -96,35 +101,35 @@ const Sidebar = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        {/* Mobile Quick Demo Switcher */}
-        <div className="md:hidden bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+        {/* Mobile & Tablet Quick Demo Switcher */}
+        <div className="xl:hidden bg-slate-50 p-2.5 rounded-xl border border-slate-200">
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1 mb-2">
             <Sparkles className="w-3.5 h-3.5 text-amber-500" /> Switch Demo Role:
           </span>
-          <div className="grid grid-cols-3 gap-1.5 text-xs">
+          <div className="grid grid-cols-1 gap-1.5 text-xs">
             <button
               onClick={() => handleDemoSwitch('admin')}
-              className={`py-1.5 px-2 rounded-lg font-bold text-center transition-all ${
-                role === 'admin' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white border text-slate-700'
+              className={`py-1.5 px-2.5 rounded-lg font-bold text-left transition-all ${
+                role === 'admin' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white border text-slate-700 hover:bg-slate-100'
               }`}
             >
-              Admin
+              Harsh (Admin)
             </button>
             <button
               onClick={() => handleDemoSwitch('staff')}
-              className={`py-1.5 px-2 rounded-lg font-bold text-center transition-all ${
-                role === 'staff' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white border text-slate-700'
+              className={`py-1.5 px-2.5 rounded-lg font-bold text-left transition-all ${
+                role === 'staff' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white border text-slate-700 hover:bg-slate-100'
               }`}
             >
-              Staff
+              Dheeraj (Staff)
             </button>
             <button
               onClick={() => handleDemoSwitch('customer')}
-              className={`py-1.5 px-2 rounded-lg font-bold text-center transition-all ${
-                role === 'customer' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white border text-slate-700'
+              className={`py-1.5 px-2.5 rounded-lg font-bold text-left transition-all ${
+                role === 'customer' ? 'bg-brand-600 text-white shadow-xs' : 'bg-white border text-slate-700 hover:bg-slate-100'
               }`}
             >
-              Shop
+              Ashmit (Customer)
             </button>
           </div>
         </div>
@@ -154,6 +159,18 @@ const Sidebar = ({ isOpen, onClose }) => {
               </NavLink>
             );
           })}
+
+          <button
+            type="button"
+            onClick={() => {
+              handleMobileLinkClick();
+              window.dispatchEvent(new Event('pharmacare:open-chatbot'));
+            }}
+            className="w-full group flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition-all duration-150 btn-tactile"
+          >
+            <Bot className="w-4 h-4 shrink-0 text-brand-600 transition-transform duration-150 group-hover:scale-110" />
+            <span>AI Assistant</span>
+          </button>
         </nav>
       </div>
 

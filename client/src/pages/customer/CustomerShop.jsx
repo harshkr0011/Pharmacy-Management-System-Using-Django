@@ -125,7 +125,7 @@ const CustomerShop = () => {
           >
             <div>
               <div className="flex justify-between items-start mb-2 gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-100 truncate">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-100 break-words">
                   {med.category?.name || med.categoryName || 'General Health'}
                 </span>
                 <span className="text-base font-extrabold text-slate-900 shrink-0">₹{med.price?.toFixed(2)}</span>

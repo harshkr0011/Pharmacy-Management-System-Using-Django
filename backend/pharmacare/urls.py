@@ -52,6 +52,7 @@ urlpatterns = [
     path("api/", include("apps.returns.urls")),
     path("api/", include("apps.auditing.urls")),
     path("api/", include("apps.reports.urls")),
+    path("api/", include("apps.assistant.urls")),
     # Serve client static assets (js, css, images) compiled by Vite
     re_path(r"^assets/(?P<path>.*)$", serve, {"document_root": str(CLIENT_DIST_DIR / "assets")}),
     # Catch-all: Route any non-API and non-admin URL to the React SPA index.html

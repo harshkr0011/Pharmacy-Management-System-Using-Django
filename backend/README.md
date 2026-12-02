@@ -19,6 +19,7 @@ The backend is organized into domain-driven modular Django apps in `backend/apps
 - **`apps.returns`**: Customer returns processing, item-level condition inspection, conditional restocking, strictly mandatory return reasons.
 - **`apps.auditing`**: Immutable `StockMovement` ledger (tracking every stock inflow, sale outflow, restock, damage adjustment) and regulatory compliance `AuditLog`.
 - **`apps.reports`**: Live KPI dashboard, daily sales time-series analytics, profitability and gross profit margin calculation, stock reconciliation report.
+- **`apps.assistant`**: Role-aware AI Chatbot (native database-grounded AI + external LLM/OpenFDA/Wikipedia fallback) and `CalendarEvent` scheduling combined with batch expiry, purchase, and sales timelines.
 - **`apps.common`**: Base models (`TimeStampedModel`), custom DRF exception handler, utility helpers.
 
 ---
@@ -63,11 +64,12 @@ python manage.py runserver 8000
 
 ## 🔑 Demo Credentials (1-Click Login Enabled)
 
-| Persona | Email (India / Global) | Password | Access Rights |
-| :--- | :--- | :--- | :--- |
-| **Administrator** | `admin@pharmacare.in` / `admin@pharmacare.com` | `Admin@123` | Full system control, purchases, suppliers, reports, audit logs |
-| **Pharmacist / Staff** | `staff@pharmacare.in` / `staff@pharmacare.com` | `Staff@123` | Point of Sale (POS), stock lookup, expiry & low-stock alerts, customer returns |
-| **Customer** | `customer@pharmacare.in` / `customer@pharmacare.com` | `Customer@123` | Medicine catalogue, shopping cart, UPI/COD checkout, order history & tax invoices |
+| Persona | Name | Email (India / Global / Individual) | Password | Access Rights |
+| :--- | :--- | :--- | :--- | :--- |
+| **Administrator** | **Harsh** | `admin@pharmacare.in` / `admin@pharmacare.com` / `harsh@pharmacare.in` | `Admin@123` | Full system control, purchases, suppliers, reports, audit logs |
+| **Pharmacist / Staff** | **Dheeraj** | `staff@pharmacare.in` / `staff@pharmacare.com` / `dheeraj@pharmacare.in` | `Staff@123` | Point of Sale (POS), stock lookup, expiry & low-stock alerts, customer returns |
+| **Customer** | **Ashmit** | `customer@pharmacare.in` / `customer@pharmacare.com` / `ashmit@pharmacare.in` | `Customer@123` | Medicine catalogue, shopping cart, UPI/COD checkout, order history & tax invoices |
+| **Customer** | **Kirti** | `kirti@pharmacare.in` | `Customer@123` | Medicine catalogue, shopping cart, UPI/COD checkout, order history & tax invoices |
 
 ---
 
@@ -79,8 +81,13 @@ Verifies core business rules, FEFO allocation, expired batch shield, mandatory r
 python manage.py test apps.common.tests
 ```
 
-### 2. 11-Module End-to-End System Audit (28/28 PASS)
-Validates all 11 business modules and API contracts:
+### 2. AI Chatbot & Calendar Test Suite (4/4 PASS)
+```bash
+python manage.py test apps.assistant
+```
+
+### 3. 11-Module End-to-End System Audit
+Validates business modules and API contracts:
 ```bash
 python manage.py test apps.common.system_audit
 ```
@@ -127,3 +134,6 @@ All endpoints are mounted under `/api/` with 100% frontend contract compatibilit
 | `/api/reports/stock` | `GET` | Admin | Stock ledger reconciliation report |
 | `/api/reports/expiry` | `GET` | Admin/Staff | Expiry alerts summary |
 | `/api/audit-logs` | `GET` | Admin | Regulatory compliance audit trail |
+| `/api/assistant/chat` | `POST` | Authenticated | AI Chatbot (local DB answers + external API fallback & chat reminders) |
+| `/api/calendar/events` | `GET` / `POST` | Authenticated | List monthly custom + system calendar events, or create a custom event |
+| `/api/calendar/events/:id` | `PUT` / `PATCH` / `DELETE` | Authenticated | Update or delete a custom calendar event |

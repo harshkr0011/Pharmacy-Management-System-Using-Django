@@ -7,7 +7,7 @@
     "is_superuser": false,
     "created_at": "2026-11-21T12:11:44.720Z",
     "updated_at": "2026-11-21T12:11:44.720Z",
-    "name": "Dr. Rajesh Sharma",
+    "name": "Harsh",
     "email": "admin@pharmacare.in",
     "role": "admin",
     "phone": "+91 98450 11001",
@@ -25,8 +25,26 @@
     "is_superuser": false,
     "created_at": "2026-11-21T12:11:45.187Z",
     "updated_at": "2026-11-21T12:11:45.187Z",
-    "name": "Dr. Rajesh Sharma",
+    "name": "Harsh",
     "email": "admin@pharmacare.com",
+    "role": "admin",
+    "phone": "+91 98450 11001",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$VffCjcUOpctBSDZKJjckuM$yM1GRCKzGcwjc4OroRavz6o1rw1oQY7h0GfWk79CBWg=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:45.300Z",
+    "updated_at": "2026-11-21T12:11:45.300Z",
+    "name": "Harsh",
+    "email": "harsh@pharmacare.in",
     "role": "admin",
     "phone": "+91 98450 11001",
     "is_active": true,
@@ -43,7 +61,7 @@
     "is_superuser": false,
     "created_at": "2026-11-21T12:11:45.652Z",
     "updated_at": "2026-11-21T12:11:45.652Z",
-    "name": "Priya Patel (Pharmacist)",
+    "name": "Dheeraj",
     "email": "staff@pharmacare.in",
     "role": "staff",
     "phone": "+91 98450 22002",
@@ -61,8 +79,26 @@
     "is_superuser": false,
     "created_at": "2026-11-21T12:11:46.138Z",
     "updated_at": "2026-11-21T12:11:46.138Z",
-    "name": "Priya Patel (Pharmacist)",
+    "name": "Dheeraj",
     "email": "staff@pharmacare.com",
+    "role": "staff",
+    "phone": "+91 98450 22002",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HL239mFxjRgK7jt5UqbjHb$ZC8uy+CSEQ3dmPbpcCqfayVSepvF2l+IA/5J2zcT5BI=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:46.300Z",
+    "updated_at": "2026-11-21T12:11:46.300Z",
+    "name": "Dheeraj",
+    "email": "dheeraj@pharmacare.in",
     "role": "staff",
     "phone": "+91 98450 22002",
     "is_active": true,
@@ -79,7 +115,7 @@
     "is_superuser": false,
     "created_at": "2026-11-21T12:11:46.630Z",
     "updated_at": "2026-11-21T12:11:46.630Z",
-    "name": "Amit Kumar",
+    "name": "Ashmit",
     "email": "customer@pharmacare.in",
     "role": "customer",
     "phone": "+91 98450 33003",
@@ -97,10 +133,46 @@
     "is_superuser": false,
     "created_at": "2026-11-21T12:11:47.144Z",
     "updated_at": "2026-11-21T12:11:47.144Z",
-    "name": "Amit Kumar",
+    "name": "Ashmit",
     "email": "customer@pharmacare.com",
     "role": "customer",
     "phone": "+91 98450 33003",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$tTbva2E9hW3wq8o8aLmJFM$Ebfggm/TilKLvRXold9S2Qlm0mFqFAu6XwgL4hS3GYw=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:47.148Z",
+    "updated_at": "2026-11-21T12:11:47.148Z",
+    "name": "Ashmit",
+    "email": "ashmit@pharmacare.in",
+    "role": "customer",
+    "phone": "+91 98450 33003",
+    "is_active": true,
+    "is_staff": false,
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$BlBPsv2AaIODa2sOBoN1Cv$4U2yOgnz1bxr8cbJBC1tjTzjRtUQa4W22VmugcFyMgM=",
+    "last_login": null,
+    "is_superuser": false,
+    "created_at": "2026-11-21T12:11:47.152Z",
+    "updated_at": "2026-11-21T12:11:47.152Z",
+    "name": "Kirti",
+    "email": "kirti@pharmacare.in",
+    "role": "customer",
+    "phone": "+91 98450 44004",
     "is_active": true,
     "is_staff": false,
     "groups": [],
@@ -2750,7 +2822,7 @@
     "user": [
       "admin@pharmacare.in"
     ],
-    "user_name": "Dr. Rajesh Sharma",
+    "user_name": "Harsh",
     "user_role": "admin",
     "action": "SYSTEM_SEED",
     "resource_type": "System",
@@ -2773,7 +2845,7 @@
     "user": [
       "admin@pharmacare.com"
     ],
-    "user_name": "Dr. Rajesh Sharma",
+    "user_name": "Harsh",
     "user_role": "admin",
     "action": "USER_LOGIN",
     "resource_type": "User",
@@ -2794,7 +2866,7 @@
     "user": [
       "admin@pharmacare.in"
     ],
-    "user_name": "Dr. Rajesh Sharma",
+    "user_name": "Harsh",
     "user_role": "admin",
     "action": "USER_LOGIN",
     "resource_type": "User",
@@ -2815,7 +2887,7 @@
     "user": [
       "staff@pharmacare.in"
     ],
-    "user_name": "Priya Patel (Pharmacist)",
+    "user_name": "Dheeraj",
     "user_role": "staff",
     "action": "USER_LOGIN",
     "resource_type": "User",
@@ -2836,7 +2908,7 @@
     "user": [
       "customer@pharmacare.in"
     ],
-    "user_name": "Amit Kumar",
+    "user_name": "Ashmit",
     "user_role": "customer",
     "action": "USER_LOGIN",
     "resource_type": "User",
@@ -2857,7 +2929,7 @@
     "user": [
       "staff@pharmacare.in"
     ],
-    "user_name": "Priya Patel (Pharmacist)",
+    "user_name": "Dheeraj",
     "user_role": "staff",
     "action": "USER_LOGIN",
     "resource_type": "User",
@@ -2878,7 +2950,7 @@
     "user": [
       "admin@pharmacare.in"
     ],
-    "user_name": "Dr. Rajesh Sharma",
+    "user_name": "Harsh",
     "user_role": "admin",
     "action": "USER_LOGIN",
     "resource_type": "User",
@@ -2899,7 +2971,7 @@
     "user": [
       "customer@pharmacare.in"
     ],
-    "user_name": "Amit Kumar",
+    "user_name": "Ashmit",
     "user_role": "customer",
     "action": "USER_LOGIN",
     "resource_type": "User",

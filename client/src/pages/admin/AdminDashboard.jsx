@@ -93,8 +93,8 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* 6 Key KPI Cards (Phone: 2 col, Tab: 3 col, Laptop/TV: 6 col) */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 3xl:gap-5">
+      {/* 6 Key KPI Cards (Phone: 1 col, Small: 2 col, Laptop: 3 col, Ultrawide: 6 col) */}
+      <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-3 sm:gap-4 3xl:gap-5">
         <StatCard
           title="Total Medicines"
           value={stats?.totalMedicines ?? 0}
@@ -142,15 +142,15 @@ const AdminDashboard = () => {
       {/* Main Grid: Sales Chart & Actionable Alerts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Sales Trend Chart (2 columns) */}
-        <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-          <div className="flex items-center justify-between mb-5">
+        <div className="lg:col-span-2 bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-brand-600" /> Revenue & Sales Analytics (Past 14 Days)
+                <TrendingUp className="w-4 h-4 text-brand-600 shrink-0" /> Revenue &amp; Sales Analytics (Past 14 Days)
               </h2>
               <p className="text-xs text-slate-500">Daily gross revenue from completed sales transactions</p>
             </div>
-            <Link to="/admin/reports" className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+            <Link to="/admin/reports" className="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">
               Detailed Reports &rarr;
             </Link>
           </div>
@@ -274,14 +274,14 @@ const AdminDashboard = () => {
 
       {/* Recent Sales Transactions */}
       <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-brand-600" /> Recent Sales Transactions
+              <Receipt className="w-4 h-4 text-brand-600 shrink-0" /> Recent Sales Transactions
             </h2>
-            <p className="text-xs text-slate-500">Latest completed customer & walk-in invoices</p>
+            <p className="text-xs text-slate-500">Latest completed customer &amp; walk-in invoices</p>
           </div>
-          <Link to="/admin/sales" className="text-xs font-semibold text-brand-600 hover:text-brand-700">
+          <Link to="/admin/sales" className="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0">
             View All Sales &rarr;
           </Link>
         </div>

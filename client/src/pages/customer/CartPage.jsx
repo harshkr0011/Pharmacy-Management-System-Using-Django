@@ -204,7 +204,7 @@ const CartPage = () => {
               <label className="block font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Payment Option
               </label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 xs:grid-cols-3 gap-2">
                 {[
                   { id: 'upi', label: 'UPI / QR' },
                   { id: 'cash', label: 'Cash on Delivery' },

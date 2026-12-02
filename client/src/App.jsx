@@ -31,6 +31,9 @@ import CustomerShop from './pages/customer/CustomerShop';
 import CartPage from './pages/customer/CartPage';
 import MyOrders from './pages/customer/MyOrders';
 
+// Shared Pages
+import PharmacyCalendar from './pages/common/PharmacyCalendar';
+
 // Protected Route Component
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const { user, role, isLoading } = useAuth();
@@ -219,6 +222,14 @@ function App() {
           element={
             <ProtectedRoute allowedRoles={['customer', 'admin', 'staff']}>
               <MyOrders />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/calendar"
+          element={
+            <ProtectedRoute allowedRoles={['admin', 'staff', 'customer']}>
+              <PharmacyCalendar />
             </ProtectedRoute>
           }
         />

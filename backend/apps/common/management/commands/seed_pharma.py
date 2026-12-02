@@ -11,12 +11,16 @@ from apps.auditing.models import StockMovement, AuditLog
 
 
 USERS = [
-    ("Dr. Rajesh Sharma", "admin@pharmacare.in", "Admin@123", "admin", "+91 98450 11001"),
-    ("Dr. Rajesh Sharma", "admin@pharmacare.com", "Admin@123", "admin", "+91 98450 11001"),
-    ("Priya Patel (Pharmacist)", "staff@pharmacare.in", "Staff@123", "staff", "+91 98450 22002"),
-    ("Priya Patel (Pharmacist)", "staff@pharmacare.com", "Staff@123", "staff", "+91 98450 22002"),
-    ("Amit Kumar", "customer@pharmacare.in", "Customer@123", "customer", "+91 98450 33003"),
-    ("Amit Kumar", "customer@pharmacare.com", "Customer@123", "customer", "+91 98450 33003"),
+    ("Harsh", "admin@pharmacare.in", "Admin@123", "admin", "+91 98450 11001"),
+    ("Harsh", "admin@pharmacare.com", "Admin@123", "admin", "+91 98450 11001"),
+    ("Harsh", "harsh@pharmacare.in", "Admin@123", "admin", "+91 98450 11001"),
+    ("Dheeraj", "staff@pharmacare.in", "Staff@123", "staff", "+91 98450 22002"),
+    ("Dheeraj", "staff@pharmacare.com", "Staff@123", "staff", "+91 98450 22002"),
+    ("Dheeraj", "dheeraj@pharmacare.in", "Staff@123", "staff", "+91 98450 22002"),
+    ("Ashmit", "customer@pharmacare.in", "Customer@123", "customer", "+91 98450 33003"),
+    ("Ashmit", "customer@pharmacare.com", "Customer@123", "customer", "+91 98450 33003"),
+    ("Ashmit", "ashmit@pharmacare.in", "Customer@123", "customer", "+91 98450 33003"),
+    ("Kirti", "kirti@pharmacare.in", "Customer@123", "customer", "+91 98450 44004"),
 ]
 
 CATEGORIES = [

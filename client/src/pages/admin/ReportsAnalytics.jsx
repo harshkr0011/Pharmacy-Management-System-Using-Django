@@ -56,8 +56,8 @@ const ReportsAnalytics = () => {
         </p>
       </div>
 
-      {/* Financial KPIs (Phone: 2 col, Tab/Laptop: 4 col, TV: 4 col spacious) */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 3xl:gap-6">
+      {/* Financial KPIs (Phone: 1 col, Small: 2 col, Desktop: 4 col) */}
+      <div className="grid grid-cols-1 xs:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 3xl:gap-6">
         <StatCard
           title="Gross Revenue"
           value={`₹${profit.totalRevenue?.toFixed(2) ?? '0.00'}`}

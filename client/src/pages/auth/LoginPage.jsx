@@ -7,8 +7,10 @@ const ROLE_OPTIONS = [
   {
     id: 'admin',
     label: 'Admin',
-    subtitle: 'Full Control',
+    persona: 'Harsh',
+    subtitle: 'Harsh • Full Control',
     email: 'admin@pharmacare.in',
+    altEmail: 'harsh@pharmacare.in',
     password: 'Admin@123',
     icon: ShieldCheck,
     activeClass: 'border-purple-500 bg-purple-50 text-purple-700 shadow-xs',
@@ -16,8 +18,10 @@ const ROLE_OPTIONS = [
   {
     id: 'staff',
     label: 'Staff (POS)',
-    subtitle: 'Billing & Stock',
+    persona: 'Dheeraj',
+    subtitle: 'Dheeraj • Billing & Stock',
     email: 'staff@pharmacare.in',
+    altEmail: 'dheeraj@pharmacare.in',
     password: 'Staff@123',
     icon: UserCheck,
     activeClass: 'border-blue-500 bg-blue-50 text-blue-700 shadow-xs',
@@ -25,8 +29,10 @@ const ROLE_OPTIONS = [
   {
     id: 'customer',
     label: 'Customer',
-    subtitle: 'Shop & Orders',
+    persona: 'Ashmit / Kirti',
+    subtitle: 'Ashmit & Kirti • Shop',
     email: 'customer@pharmacare.in',
+    altEmail: 'ashmit@pharmacare.in / kirti@pharmacare.in',
     password: 'Customer@123',
     icon: User,
     activeClass: 'border-emerald-500 bg-emerald-50 text-emerald-700 shadow-xs',
@@ -111,27 +117,27 @@ const LoginPage = () => {
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               1-Click Assessment Demo Logins
             </div>
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <button
                 type="button"
                 onClick={() => handleQuick('admin')}
-                className="py-2.5 px-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-xl text-xs font-bold transition-all btn-tactile text-center shadow-xs"
+                className="py-2.5 px-2.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-xl text-xs font-bold transition-all btn-tactile text-center shadow-xs"
               >
-                Admin
+                Admin (Harsh)
               </button>
               <button
                 type="button"
                 onClick={() => handleQuick('staff')}
-                className="py-2.5 px-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-xl text-xs font-bold transition-all btn-tactile text-center shadow-xs"
+                className="py-2.5 px-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-xl text-xs font-bold transition-all btn-tactile text-center shadow-xs"
               >
-                Staff (POS)
+                Staff (Dheeraj)
               </button>
               <button
                 type="button"
                 onClick={() => handleQuick('customer')}
-                className="py-2.5 px-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold transition-all btn-tactile text-center shadow-xs"
+                className="py-2.5 px-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl text-xs font-bold transition-all btn-tactile text-center shadow-xs"
               >
-                Customer
+                Customer (Ashmit)
               </button>
             </div>
           </div>
@@ -165,7 +171,7 @@ const LoginPage = () => {
                   Fill {currentRoleMeta.label} Demo Credentials
                 </button>
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                 {ROLE_OPTIONS.map((roleOpt) => {
                   const Icon = roleOpt.icon;
                   const isSelected = selectedRole === roleOpt.id;
@@ -174,7 +180,7 @@ const LoginPage = () => {
                       key={roleOpt.id}
                       type="button"
                       onClick={() => handleRoleSelect(roleOpt)}
-                      className={`p-2 rounded-xl border text-left transition-all ${
+                      className={`p-2.5 rounded-xl border text-left transition-all ${
                         isSelected
                           ? roleOpt.activeClass
                           : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
@@ -184,13 +190,15 @@ const LoginPage = () => {
                         <Icon className="w-3.5 h-3.5 shrink-0" />
                         <span>{roleOpt.label}</span>
                       </div>
-                      <div className="text-[10px] opacity-75 mt-0.5 truncate">{roleOpt.subtitle}</div>
+                      <div className="text-[10px] opacity-80 mt-0.5 leading-snug break-words">{roleOpt.subtitle}</div>
                     </button>
                   );
                 })}
               </div>
               <p className="mt-1.5 text-[11px] text-slate-500">
-                Demo {currentRoleMeta.label}: <span className="font-mono text-slate-700">{currentRoleMeta.email}</span> /{' '}
+                Demo {currentRoleMeta.label} ({currentRoleMeta.persona}):{' '}
+                <span className="font-mono text-slate-700">{currentRoleMeta.email}</span> (or{' '}
+                <span className="font-mono text-slate-700">{currentRoleMeta.altEmail}</span>) /{' '}
                 <span className="font-mono text-slate-700">{currentRoleMeta.password}</span>
               </p>
             </div>

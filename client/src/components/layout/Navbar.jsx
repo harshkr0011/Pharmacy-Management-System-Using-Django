@@ -9,6 +9,8 @@ import {
   User,
   Sparkles,
   Menu,
+  CalendarDays,
+  Bot,
 } from 'lucide-react';
 
 const Navbar = ({ onToggleMobileMenu }) => {
@@ -63,46 +65,66 @@ const Navbar = ({ onToggleMobileMenu }) => {
             </Link>
           </div>
 
-          {/* Center: Quick Demo Role Switcher (Tablet, Laptop, TV) */}
-          <div className="hidden lg:flex items-center space-x-1.5 bg-slate-100/80 p-1 rounded-xl border border-slate-200/80 text-xs font-semibold backdrop-blur-xs">
-            <span className="px-2 py-1 text-slate-500 flex items-center gap-1 text-[11px] uppercase tracking-wider font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              Demo Role:
+          {/* Center: Quick Demo Role Switcher (Laptop, Desktop, TV) */}
+          <div className="hidden xl:flex items-center space-x-1 bg-slate-100/80 p-1 rounded-xl border border-slate-200/80 text-xs font-semibold backdrop-blur-xs shrink-0">
+            <span className="px-2 py-1 text-slate-500 flex items-center gap-1 text-[11px] uppercase tracking-wider font-bold whitespace-nowrap">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              Demo:
             </span>
             <button
               onClick={() => handleDemoSwitch('admin')}
-              className={`px-3 py-1.5 rounded-lg transition-all btn-tactile ${
+              className={`px-2.5 py-1.5 rounded-lg transition-all whitespace-nowrap btn-tactile ${
                 role === 'admin'
                   ? 'bg-white text-purple-700 shadow-sm font-bold border border-purple-100'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
               }`}
             >
-              Admin
+              Admin (Harsh)
             </button>
             <button
               onClick={() => handleDemoSwitch('staff')}
-              className={`px-3 py-1.5 rounded-lg transition-all btn-tactile ${
+              className={`px-2.5 py-1.5 rounded-lg transition-all whitespace-nowrap btn-tactile ${
                 role === 'staff'
                   ? 'bg-white text-blue-700 shadow-sm font-bold border border-blue-100'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
               }`}
             >
-              Staff (POS)
+              Staff (Dheeraj)
             </button>
             <button
               onClick={() => handleDemoSwitch('customer')}
-              className={`px-3 py-1.5 rounded-lg transition-all btn-tactile ${
+              className={`px-2.5 py-1.5 rounded-lg transition-all whitespace-nowrap btn-tactile ${
                 role === 'customer'
                   ? 'bg-white text-emerald-700 shadow-sm font-bold border border-emerald-100'
                   : 'text-slate-600 hover:text-slate-900 hover:bg-white/50'
               }`}
             >
-              Customer
+              Customer (Ashmit)
             </button>
           </div>
 
-          {/* Right section: Cart, User Role Badge, Logout */}
-          <div className="flex items-center space-x-1.5 sm:space-x-3">
+          {/* Right section: Calendar, AI Chat, Cart, User Role Badge, Logout */}
+          <div className="flex items-center space-x-1.5 sm:space-x-2.5">
+            {user && (
+              <>
+                <Link
+                  to="/calendar"
+                  className="p-2 text-slate-600 hover:text-brand-600 hover:bg-slate-100 rounded-xl transition-colors btn-tactile"
+                  title="Pharmacy Calendar"
+                >
+                  <CalendarDays className="w-5 h-5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event('pharmacare:open-chatbot'))}
+                  className="p-2 text-slate-600 hover:text-brand-600 hover:bg-slate-100 rounded-xl transition-colors btn-tactile"
+                  title="Open AI Assistant"
+                >
+                  <Bot className="w-5 h-5" />
+                </button>
+              </>
+            )}
+
             {/* Cart Button */}
             <Link
               to="/cart"
@@ -125,7 +147,7 @@ const Navbar = ({ onToggleMobileMenu }) => {
                 </div>
 
                 <div className="text-right hidden sm:block">
-                  <div className="text-xs font-bold text-slate-900 line-clamp-1 max-w-[130px]">{user.name}</div>
+                  <div className="text-xs font-bold text-slate-900 whitespace-nowrap">{user.name}</div>
                   <span
                     className={`inline-block px-2 py-0.5 text-[9px] font-extrabold uppercase rounded-full tracking-wider border ${
                       role === 'admin'

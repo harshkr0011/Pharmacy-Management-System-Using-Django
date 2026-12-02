@@ -200,7 +200,7 @@ const ReturnsManagement = () => {
                       </div>
                     ))}
                   </td>
-                  <td className="py-3 px-4 text-slate-600 italic max-w-xs truncate">{ret.reason}</td>
+                  <td className="py-3 px-4 text-slate-600 italic max-w-xs break-words">{ret.reason}</td>
                   <td className="py-3 px-4 font-bold text-rose-600">₹{ret.totalRefund?.toFixed(2)}</td>
                   <td className="py-3 px-4">
                     {ret.items?.some((it) => it.restocked) ? (
@@ -302,7 +302,7 @@ const ReturnsManagement = () => {
                   </label>
                   <span className="text-slate-500 font-mono">Batch: {it.batchNumber} (Max: {it.maxQuantity})</span>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <div>
                     <label className="block text-[10px] text-slate-500 font-semibold mb-0.5">Qty to Return</label>
                     <input

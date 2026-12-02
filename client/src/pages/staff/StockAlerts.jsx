@@ -1,12 +1,24 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import Badge from '../../components/common/Badge';
-import { AlertTriangle, Clock, XCircle } from 'lucide-react';
+import { AlertTriangle, Clock, XCircle, ArrowRight } from 'lucide-react';
 
 const StockAlerts = () => {
+  const { role } = useAuth();
+  const navigate = useNavigate();
   const [alerts, setAlerts] = useState(null);
   const [activeTab, setActiveTab] = useState('expiry'); // 'expiry' or 'low_stock'
   const [isLoading, setIsLoading] = useState(true);
+
+  const goToStock = (medicineId, batchNumber = '') => {
+    if (!medicineId) return;
+    const basePath = role === 'admin' ? '/admin/inventory' : '/staff/inventory';
+    const params = new URLSearchParams({ medicineId });
+    if (batchNumber) params.set('batchNumber', batchNumber);
+    navigate(`${basePath}?${params.toString()}`);
+  };
 
   useEffect(() => {
     const fetchAlerts = async () => {
@@ -89,11 +101,17 @@ const StockAlerts = () => {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {expiry.expired.map((b) => (
-                      <tr key={b._id}>
+                      <tr
+                        key={b._id}
+                        onClick={() => goToStock(b.medicine?._id, b.batchNumber)}
+                        className="cursor-pointer hover:bg-rose-50/60 transition-colors"
+                      >
                         <td className="py-2.5 px-3 font-bold text-slate-900">{b.medicine?.name}</td>
                         <td className="py-2.5 px-3 font-mono font-bold text-rose-700">{b.batchNumber}</td>
                         <td className="py-2.5 px-3 text-rose-600 font-semibold">{new Date(b.expiryDate).toLocaleDateString()}</td>
-                        <td className="py-2.5 px-3 font-bold text-slate-900">{b.quantity} units</td>
+                        <td className="py-2.5 px-3 font-bold text-brand-700 underline decoration-brand-300">
+                          {b.quantity} units <ArrowRight className="w-3 h-3 inline ml-0.5" />
+                        </td>
                         <td className="py-2.5 px-3 text-slate-500">{b.supplier?.name}</td>
                       </tr>
                     ))}
@@ -126,11 +144,17 @@ const StockAlerts = () => {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {expiry.critical.map((b) => (
-                      <tr key={b._id}>
+                      <tr
+                        key={b._id}
+                        onClick={() => goToStock(b.medicine?._id, b.batchNumber)}
+                        className="cursor-pointer hover:bg-amber-50/60 transition-colors"
+                      >
                         <td className="py-2.5 px-3 font-bold text-slate-900">{b.medicine?.name}</td>
                         <td className="py-2.5 px-3 font-mono font-bold text-slate-800">{b.batchNumber}</td>
                         <td className="py-2.5 px-3 font-semibold text-amber-700">{new Date(b.expiryDate).toLocaleDateString()}</td>
-                        <td className="py-2.5 px-3 font-bold text-slate-900">{b.quantity} units</td>
+                        <td className="py-2.5 px-3 font-bold text-brand-700 underline decoration-brand-300">
+                          {b.quantity} units <ArrowRight className="w-3 h-3 inline ml-0.5" />
+                        </td>
                         <td className="py-2.5 px-3 text-emerald-600 font-semibold">Priority 1 (Next out)</td>
                       </tr>
                     ))}
@@ -165,11 +189,17 @@ const StockAlerts = () => {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {expiry.warning.map((b) => (
-                      <tr key={b._id}>
+                      <tr
+                        key={b._id}
+                        onClick={() => goToStock(b.medicine?._id, b.batchNumber)}
+                        className="cursor-pointer hover:bg-slate-50 transition-colors"
+                      >
                         <td className="py-2.5 px-3 font-bold text-slate-900">{b.medicine?.name}</td>
                         <td className="py-2.5 px-3 font-mono font-bold text-slate-800">{b.batchNumber}</td>
                         <td className="py-2.5 px-3 text-slate-700">{new Date(b.expiryDate).toLocaleDateString()}</td>
-                        <td className="py-2.5 px-3 font-bold text-slate-900">{b.quantity} units</td>
+                        <td className="py-2.5 px-3 font-bold text-brand-700 underline decoration-brand-300">
+                          {b.quantity} units <ArrowRight className="w-3 h-3 inline ml-0.5" />
+                        </td>
                         <td className="py-2.5 px-3 text-slate-500">Priority 2</td>
                       </tr>
                     ))}
@@ -247,13 +277,19 @@ const StockAlerts = () => {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {stock.lowStock.map((m) => (
-                      <tr key={m._id}>
+                      <tr
+                        key={m._id}
+                        onClick={() => goToStock(m._id)}
+                        className="cursor-pointer hover:bg-amber-50/50 transition-colors"
+                      >
                         <td className="py-2.5 px-3 font-bold text-slate-900">
                           <div>{m.name}</div>
                           <div className="text-[10px] text-slate-400 font-mono">{m.sku}</div>
                         </td>
                         <td className="py-2.5 px-3 text-slate-600">{m.category}</td>
-                        <td className="py-2.5 px-3 font-bold text-amber-600 text-sm">{m.currentStock} units</td>
+                        <td className="py-2.5 px-3 font-bold text-brand-700 underline decoration-brand-300 text-sm">
+                          {m.currentStock} units <ArrowRight className="w-3 h-3 inline ml-0.5" />
+                        </td>
                         <td className="py-2.5 px-3 text-slate-600 font-semibold">{m.reorderLevel} units</td>
                         <td className="py-2.5 px-3 font-mono font-bold text-rose-600">-{m.deficit} units</td>
                         <td className="py-2.5 px-3 text-right">

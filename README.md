@@ -21,7 +21,9 @@
 - **Immutable Movement Ledger**: Automatically logs every purchase, sale, return, damage adjustment, and disposal to `StockMovement`.
 - **Mandatory Reason Enforcement**: Every stock adjustment and customer return strictly requires a validated audit reason.
 - **Idempotency Protection**: Supports `Idempotency-Key` headers on sales requests to prevent double billing or duplicate stock deductions on network retries.
-- **3-Tier Expiry & Low-Stock Alerts**: Proactive alert windows (Critical &lt;30d, Warning &lt;60d, Upcoming &lt;90d) and automated low-stock reorder thresholds.
+- **3-Tier Expiry & Low-Stock Alerts**: Proactive alert windows (Critical &lt;30d, Warning &lt;60d, Upcoming &lt;90d) and automated low-stock reorder thresholds with click-to-stock batch redirection.
+- **PharmaCare AI Chatbot (Hybrid Local + External API)**: Floating role-aware assistant across all pages that answers from live pharmacy inventory, sales/orders, alerts, and calendar data—and automatically falls back to configured LLM APIs (`GEMINI_API_KEY`, `OPENAI_API_KEY`, `GROQ_API_KEY`) or public OpenFDA / Wikipedia APIs when native DB lookup cannot match a query.
+- **Pharmacy Calendar & Reminders**: Interactive monthly calendar and day agenda combining personal/team reminders (including chat-created reminders) with auto-synced batch expiry dates, purchase orders, and sales/order timelines; clicking expiring stock redirects straight to the highlighted batch in **Batch Inventory**.
 - **Indian Market Localization (₹ INR)**:
   - Indian Rupee (`₹`) currency formatting across all pages.
   - 30+ leading Indian pharmaceutical brand names (*Dolo 650mg*, *Augmentin 625 Duo*, *Crocin Advance*, *Pan-D*, *Telma 40mg*, *Glycomet 500mg SR*, *Limcee 500mg*, *Becosules*, *Shelcal 500mg*, *Zincovit*, *Revital H*, etc.).
@@ -86,11 +88,12 @@
 
 ## 🔑 Demo Credentials (1-Click Login Enabled)
 
-| Persona | Email (India / Global) | Password | Access Rights |
-| :--- | :--- | :--- | :--- |
-| **Administrator** | `admin@pharmacare.in` / `admin@pharmacare.com` | `Admin@123` | Full system control, purchases, suppliers, reports, audit logs |
-| **Pharmacist / Staff** | `staff@pharmacare.in` / `staff@pharmacare.com` | `Staff@123` | Point of Sale (POS), stock lookup, expiry & low-stock alerts, customer returns |
-| **Customer** | `customer@pharmacare.in` / `customer@pharmacare.com` | `Customer@123` | Medicine catalogue, shopping cart, UPI/COD checkout, order history & tax invoices |
+| Persona | Name | Email (India / Global / Individual) | Password | Access Rights |
+| :--- | :--- | :--- | :--- | :--- |
+| **Administrator** | **Harsh** | `admin@pharmacare.in` / `admin@pharmacare.com` / `harsh@pharmacare.in` | `Admin@123` | Full system control, purchases, suppliers, reports, audit logs |
+| **Pharmacist / Staff** | **Dheeraj** | `staff@pharmacare.in` / `staff@pharmacare.com` / `dheeraj@pharmacare.in` | `Staff@123` | Point of Sale (POS), stock lookup, expiry & low-stock alerts, customer returns |
+| **Customer** | **Ashmit** | `customer@pharmacare.in` / `customer@pharmacare.com` / `ashmit@pharmacare.in` | `Customer@123` | Medicine catalogue, shopping cart, UPI/COD checkout, order history & tax invoices |
+| **Customer** | **Kirti** | `kirti@pharmacare.in` | `Customer@123` | Medicine catalogue, shopping cart, UPI/COD checkout, order history & tax invoices |
 
 > **Pro Tip**: The application includes **1-click demo login buttons** on the login page and a **Quick Role Switcher** on the top navigation bar and mobile drawer for instant evaluation!
 
@@ -118,8 +121,15 @@ python manage.py test apps.common.tests
 | **T09** | Customer or unauthenticated requests cannot access protected Admin APIs (RBAC) | Security | **PASSED** |
 | **T10** | Duplicate sale requests with identical `Idempotency-Key` do not deduct stock twice | Reliability | **PASSED** |
 
-### 2. Complete Integration System Audit (28/28 PASS)
-Run the end-to-end audit script verifying all 11 modules:
+### 2. AI Assistant & Calendar Test Suite (4/4 PASS)
+Verify the AI Chatbot (native DB lookup, reminder creation, and external API fallback) and Calendar CRUD/RBAC:
+```bash
+cd backend
+python manage.py test apps.assistant
+```
+
+### 3. Complete Integration System Audit
+Run the end-to-end audit script verifying all modules:
 ```bash
 cd backend
 python manage.py test apps.common.system_audit
@@ -133,12 +143,13 @@ python manage.py test apps.common.system_audit
 Pharmacy-Management-System/
 ├── client/                      # Modern React 18 + Vite + Tailwind CSS Frontend
 │   ├── src/
-│   │   ├── components/          # Reusable UI, StatCards, Layout, and Tax Invoice Modals
+│   │   ├── components/          # Reusable UI, StatCards, Layout, AiChatbot, and Tax Invoice Modals
 │   │   ├── context/             # AuthContext (JWT + RBAC) and CartContext
 │   │   ├── pages/
 │   │   │   ├── admin/           # Admin Dashboard, Catalog, Suppliers, Batches, Reports
 │   │   │   ├── staff/           # Staff Dashboard, Point of Sale (POS), Expiry Alerts
-│   │   │   └── customer/        # Customer Shop, Cart, Order History
+│   │   │   ├── customer/        # Customer Shop, Cart, Order History
+│   │   │   └── common/          # Shared Pharmacy Calendar & Reminders
 │   │   ├── services/            # Axios API client & interceptors
 │   │   ├── App.jsx              # Protected route definitions
 │   │   └── main.jsx
@@ -160,6 +171,7 @@ Pharmacy-Management-System/
 │   │   ├── returns/             # Customer returns & conditional restock
 │   │   ├── auditing/            # StockMovement ledger & AuditLog
 │   │   ├── reports/             # KPI dashboard, profitability, reconciliation
+│   │   ├── assistant/           # AI Chatbot (Local + External API) & Pharmacy Calendar
 │   │   └── common/              # Base models, exception handler, tests, seed command
 │   ├── manage.py
 │   ├── requirements.txt

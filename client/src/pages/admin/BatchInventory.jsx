@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import api from '../../services/api';
 import Modal from '../../components/common/Modal';
 import Badge from '../../components/common/Badge';
-import { Sliders, AlertTriangle, Clock, CheckCircle2, XCircle } from 'lucide-react';
+import { Sliders, AlertTriangle, Clock, CheckCircle2, XCircle, X } from 'lucide-react';
 
 const BatchInventory = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const medicineIdParam = searchParams.get('medicineId') || '';
+  const batchNumberParam = searchParams.get('batchNumber') || '';
+
   const [batches, setBatches] = useState([]);
   const [filterStatus, setFilterStatus] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
@@ -23,7 +28,9 @@ const BatchInventory = () => {
   const loadBatches = async () => {
     try {
       setIsLoading(true);
-      const res = await api.get(`/inventory/batches?status=${filterStatus}`);
+      const params = new URLSearchParams({ status: filterStatus });
+      if (medicineIdParam) params.set('medicineId', medicineIdParam);
+      const res = await api.get(`/inventory/batches?${params.toString()}`);
       if (res.data?.success) setBatches(res.data.batches);
     } catch (err) {
       console.error(err);
@@ -34,7 +41,7 @@ const BatchInventory = () => {
 
   useEffect(() => {
     loadBatches();
-  }, [filterStatus]);
+  }, [filterStatus, medicineIdParam]);
 
   const handleOpenAdjust = (b) => {
     setSelectedBatch(b);
@@ -102,6 +109,23 @@ const BatchInventory = () => {
         </div>
       </div>
 
+      {(medicineIdParam || batchNumberParam) && (
+        <div className="p-3 rounded-xl bg-brand-50 border border-brand-200 text-brand-900 text-xs flex flex-wrap items-center justify-between gap-2">
+          <div className="font-semibold">
+            Showing filtered stock
+            {batches[0]?.medicine?.name ? ` for ${batches[0].medicine.name}` : ''}
+            {batchNumberParam ? ` • Highlighted Batch: ${batchNumberParam}` : ''}
+          </div>
+          <button
+            type="button"
+            onClick={() => setSearchParams({})}
+            className="inline-flex items-center gap-1 px-2.5 py-1 bg-white border border-brand-200 text-brand-700 rounded-lg font-bold hover:bg-brand-100 transition-colors btn-tactile"
+          >
+            <X className="w-3.5 h-3.5" /> Show All Batches
+          </button>
+        </div>
+      )}
+
       {feedback.text && (
         <div
           className={`p-3 rounded-xl text-xs font-medium flex items-center justify-between ${
@@ -134,8 +158,17 @@ const BatchInventory = () => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
-              {batches.map((b) => (
-                <tr key={b._id} className="hover:bg-slate-50/60 transition-colors">
+              {batches.map((b) => {
+                const isHighlighted = batchNumberParam && b.batchNumber === batchNumberParam;
+                return (
+                <tr
+                  key={b._id}
+                  className={`transition-colors ${
+                    isHighlighted
+                      ? 'bg-amber-50/80 ring-2 ring-inset ring-amber-400'
+                      : 'hover:bg-slate-50/60'
+                  }`}
+                >
                   <td className="py-3 px-4">
                     <div className="font-bold text-slate-900">{b.medicine?.name}</div>
                     <div className="text-[11px] text-slate-400 font-mono">{b.medicine?.sku}</div>
@@ -187,7 +220,8 @@ const BatchInventory = () => {
                     </button>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>
